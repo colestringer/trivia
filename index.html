@@ -5,41 +5,40 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Trivia Showdown</title>
 <style>
-:root{--bg:#14101f;--card:#211a33;--line:#3a2f57;--ink:#f6f1ff;--mute:#a99fc4;--gold:#ffc24b;--a:#e5484d;--b:#3b82f6;--c:#d99200;--d:#2f9e5b}
+:root{--bg:#0b0f33;--card:#151b52;--line:#2f3a8f;--ink:#f4f5ff;--mute:#a9afdd;--gold:#ffc94d;--good:#35b36b;--bad:#e5565b}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100dvh;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
-main{max-width:980px;margin:0 auto}
-h1{font-size:clamp(30px,6vw,52px);letter-spacing:-.02em;line-height:1.05}
-h2{font-size:clamp(20px,3.4vw,30px);line-height:1.25}
+body{background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100dvh;padding:16px 14px calc(20px + env(safe-area-inset-bottom))}
+main{max-width:1040px;margin:0 auto}
+h1{font-size:clamp(30px,6vw,52px);line-height:1.05}
+h2{font-size:clamp(20px,3.4vw,30px);line-height:1.3}
 .mute{color:var(--mute)}.gold{color:var(--gold)}.center{text-align:center}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:14px}
-button,input{font:inherit;color:inherit;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:12px 16px;min-height:48px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px}
+button,input{font:inherit;color:inherit;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:10px 14px;min-height:46px}
 button{cursor:pointer;font-weight:600}
 button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-button.go{background:var(--gold);border-color:var(--gold);color:#231800;font-size:18px;width:100%;margin-top:14px}
-button:disabled{opacity:.45;cursor:default}
-input{width:100%;margin-top:10px;font-size:20px;background:var(--bg)}
+button:disabled{opacity:.4;cursor:default}
+button.go{background:var(--gold);border-color:var(--gold);color:#231800;font-size:18px;width:100%;margin-top:12px}
+button.alt{width:100%;margin-top:10px}
+input{width:100%;margin-top:10px;font-size:19px;background:var(--bg)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.chips button{padding:8px 14px;min-height:42px}
-.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.opts{display:grid;gap:10px;grid-template-columns:1fr 1fr;margin-top:16px}
-@media(max-width:560px){.opts{grid-template-columns:1fr}}
-.opt{border:0;border-radius:14px;padding:18px;font-size:clamp(17px,2.4vw,24px);font-weight:700;text-align:left;min-height:76px;display:flex;gap:12px;align-items:center;color:#fff}
-.opt b{opacity:.75}
-.o0{background:var(--a)}.o1{background:var(--b)}.o2{background:var(--c)}.o3{background:var(--d)}
-.opt.dim{opacity:.25}.opt.pick{outline:5px solid #fff;outline-offset:-5px;opacity:1}
-.bar{height:10px;background:var(--line);border-radius:9px;margin-top:14px;overflow:hidden}
-.bar i{display:block;height:100%;background:var(--gold)}
-.meta{display:flex;justify-content:space-between;gap:8px;color:var(--mute);margin-bottom:8px;font-weight:600;flex-wrap:wrap}
-.row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:18px}
-.row:last-child{border:0}.row span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.row.me{color:var(--gold);font-weight:700}
-.join{display:flex;gap:20px;align-items:center;flex-wrap:wrap;justify-content:center}
-.qr{background:#fff;padding:10px;border-radius:12px;width:190px}.qr svg{display:block;width:100%;height:auto}
-.code{font-size:clamp(48px,11vw,96px);font-weight:900;letter-spacing:.12em;color:var(--gold)}
-.big{font-size:clamp(40px,9vw,72px);font-weight:900}
-.link{word-break:break-all}
-.warn{border-color:var(--gold)}
+.chips button{min-height:42px;padding:8px 13px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.cat{margin-top:12px}.cat b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:5px}
+.cells{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.cells button{color:var(--gold);font-weight:800;padding:8px 0}
+.cells button.used{visibility:hidden}
+.cells button:disabled:not(.used){opacity:.85}
+@media(min-width:760px){.board{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.cat{margin:0;display:flex;flex-direction:column}.cat b{min-height:54px;display:flex;align-items:center;justify-content:center;text-align:center}.cells{grid-template-columns:1fr;gap:8px}.cells button{min-height:68px;font-size:28px}}
+.clue{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px 18px;text-align:center;margin-top:10px}
+.meta{display:flex;justify-content:space-between;gap:10px;color:var(--mute);font-weight:600;flex-wrap:wrap}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}.row>span:first-child{min-width:0;overflow-wrap:anywhere}
+.row.me{color:var(--gold)}
+.mark{min-height:40px;padding:6px 12px;white-space:nowrap}.ok{border-color:var(--good);color:var(--good)}.no{border-color:var(--bad);color:var(--bad)}
+.bar{height:8px;background:var(--line);border-radius:8px;margin-top:12px;overflow:hidden}.bar i{display:block;height:100%;background:var(--gold)}
+.qr{background:#fff;padding:10px;border-radius:12px;width:180px;margin:auto}.qr svg{display:block;width:100%;height:auto}
+.code{font-size:clamp(46px,11vw,90px);font-weight:900;letter-spacing:.12em;color:var(--gold)}
+.big{font-size:clamp(34px,8vw,64px);font-weight:900}
 ul{padding-left:20px}
 </style>
 </head>
@@ -2365,287 +2364,320 @@ var qrcode = function() {
 </script>
 <script>
 'use strict';
-const RAW = "#film|Film|🎬\n=e\nWhich movie features a clownfish searching for his son?|Finding Nemo|Shark Tale|The Little Mermaid|Luca\nWho directed Jurassic Park?|Steven Spielberg|James Cameron|George Lucas|Ridley Scott\nIn The Wizard of Oz, what color is the brick road?|Yellow|Red|Green|Silver\nWhat is the name of the toy cowboy in Toy Story?|Woody|Buzz|Jessie|Rex\nWhich film has the ship Titanic sinking after hitting what?|An iceberg|A reef|A submarine|A whale\nWho played Jack Dawson in Titanic?|Leonardo DiCaprio|Brad Pitt|Matt Damon|Johnny Depp\nIn The Lion King, what is the name of Simba's father?|Mufasa|Scar|Rafiki|Zazu\nWhich movie series features a school called Hogwarts?|Harry Potter|The Chronicles of Narnia|Percy Jackson|Twilight\nWhat color pill does Neo take in The Matrix?|Red|Blue|Green|White\nWhich animated film features the song \"Let It Go\"?|Frozen|Tangled|Moana|Brave\nWhat kind of animal is Shrek's sidekick?|Donkey|Horse|Goat|Dog\nIn Home Alone, what is the boy's name?|Kevin|Buzz|Marv|Harry\nWhich superhero is Tony Stark?|Iron Man|Batman|Ant-Man|Hawkeye\nIn E.T., what does E.T. want to do?|Phone home|Go to school|Find gold|Learn to drive\nWhich film is set in a theme park full of dinosaurs?|Jurassic Park|King Kong|Jumanji|Westworld\nWho is the villain in the original Star Wars trilogy who wears a black mask?|Darth Vader|Boba Fett|Jabba the Hutt|Yoda\n=m\nWhich film won Best Picture at the Oscars for 1994?|Forrest Gump|Pulp Fiction|The Shawshank Redemption|Quiz Show\nWho directed Pulp Fiction?|Quentin Tarantino|Martin Scorsese|David Fincher|Joel Coen\nIn Mean Girls, what day do the Plastics wear pink?|Wednesday|Monday|Tuesday|Friday\nWhat is the name of the hotel in The Shining?|The Overlook|The Bates|The Continental|The Grand Budapest\nWhich actor voices Genie in Disney's 1992 Aladdin?|Robin Williams|Eddie Murphy|Jim Carrey|Billy Crystal\nWhat is the fictional African nation in Black Panther?|Wakanda|Zamunda|Genovia|Latveria\nWhich movie has the line \"You're gonna need a bigger boat\"?|Jaws|The Perfect Storm|Open Water|Deep Blue Sea\nWho directed Get Out?|Jordan Peele|Spike Lee|Ryan Coogler|Barry Jenkins\nIn Back to the Future, what speed must the DeLorean hit?|88 mph|77 mph|100 mph|66 mph\nWhich film was the first full-length Pixar feature?|Toy Story|A Bug's Life|Monsters, Inc.|Finding Nemo\nWho played the Joker in The Dark Knight?|Heath Ledger|Jared Leto|Joaquin Phoenix|Jack Nicholson\nWhat is the name of the volleyball in Cast Away?|Wilson|Spalding|Wally|Mikasa\nWhich film trilogy that began in 2001 was shot largely in New Zealand?|The Lord of the Rings|The Matrix|Pirates of the Caribbean|Spider-Man\nIn Legally Blonde, what law school does Elle attend?|Harvard|Yale|Stanford|Columbia\nWhich director made Inception and Interstellar?|Christopher Nolan|Denis Villeneuve|Sam Mendes|Zack Snyder\nWhich Korean film won Best Picture for 2019?|Parasite|Oldboy|Minari|Train to Busan\n=h\nWhat was the first feature film to win all of the \"Big Five\" Oscars?|It Happened One Night|Gone with the Wind|Casablanca|Rebecca\nWho directed Seven Samurai?|Akira Kurosawa|Yasujiro Ozu|Kenji Mizoguchi|Hayao Miyazaki\nWhat is the name of Charles Foster Kane's sled?|Rosebud|Snowdrop|Bluebell|Starlight\nWhich film earned Kathryn Bigelow the Best Director Oscar?|The Hurt Locker|Zero Dark Thirty|Point Break|Detroit\nIn Blade Runner, what are the artificial humans called?|Replicants|Synths|Cyborgs|Hosts\nWho composed the score for Jaws?|John Williams|Hans Zimmer|Ennio Morricone|Jerry Goldsmith\nWhich 1927 film is known as the first feature-length \"talkie\"?|The Jazz Singer|Metropolis|Wings|Sunrise\nWhat is the name of the computer in 2001: A Space Odyssey?|HAL 9000|MOTHER|Skynet|JARVIS\nWhich actress has won the most competitive acting Oscars?|Katharine Hepburn|Meryl Streep|Frances McDormand|Bette Davis\nWhich film's villain is Anton Chigurh?|No Country for Old Men|There Will Be Blood|Sicario|Fargo\nWho directed Spirited Away?|Hayao Miyazaki|Isao Takahata|Makoto Shinkai|Satoshi Kon\nWhat was Alfred Hitchcock's first American film?|Rebecca|Psycho|Suspicion|Notorious\nIn The Godfather, whose severed head ends up in a bed?|A horse|A bull|A dog|A goat\nWhich was the first animated film nominated for Best Picture?|Beauty and the Beast|Up|The Lion King|Toy Story\nWhich actor played three roles in Dr. Strangelove?|Peter Sellers|Sterling Hayden|George C. Scott|Slim Pickens\nWhich country is director Guillermo del Toro from?|Mexico|Spain|Argentina|Chile\n#tv|TV & Reality|📺\n=e\nOn Survivor, what gets snuffed when you're voted out?|Your torch|Your candle|Your lantern|Your campfire\nWhich show is set in the town of Springfield?|The Simpsons|Family Guy|South Park|King of the Hill\nWhat is the name of the coffee shop in Friends?|Central Perk|The Max|Monk's|Luke's\nWhich show features a sponge who lives in a pineapple?|SpongeBob SquarePants|Rugrats|Fairly OddParents|Hey Arnold!\nOn Big Brother, who runs the house as the winner of a weekly competition?|Head of Household|House Captain|Team Leader|Mayor\nIn The Office (US), what paper company do they work for?|Dunder Mifflin|Vance Refrigeration|Initech|Sabre Foods\nOn The Bachelor, what flower is handed out?|Rose|Tulip|Lily|Daisy\nWhich streaming service made Stranger Things?|Netflix|Hulu|Prime Video|Max\nWho hosts Survivor?|Jeff Probst|Phil Keoghan|Chris Harrison|Julie Chen Moonves\nWhich show has contestants lip sync for their lives?|RuPaul's Drag Race|The Voice|Glee|The Masked Singer\nIn Game of Thrones, which family's words are \"Winter is Coming\"?|Stark|Lannister|Targaryen|Baratheon\nWhat kind of competition is Top Chef?|Cooking|Singing|Fashion design|Dancing\nOn The Voice, what do coaches do to pick a singer?|Turn their chairs|Press a gong|Drop a flag|Ring a bell\nWhich family does Kim belong to on reality TV?|Kardashian|Osbourne|Robertson|Hogan\nWhat is the name of the Simpsons' baby?|Maggie|Lisa|Patty|Milhouse\nWhich animated show has a talking dog who solves mysteries?|Scooby-Doo|Courage the Cowardly Dog|Family Guy|PAW Patrol\n=m\nWho won the first season of Survivor?|Richard Hatch|Rupert Boneham|Colby Donaldson|Tina Wesson\nWho hosts The Amazing Race?|Phil Keoghan|Jeff Probst|Padma Lakshmi|Ryan Seacrest\nIn Breaking Bad, what alias does Walter White use?|Heisenberg|Einstein|Schrodinger|Capn Cook\nWho won the first season of American Idol?|Kelly Clarkson|Carrie Underwood|Fantasia Barrino|Clay Aiken\nIn Big Brother, what power can save a nominee from eviction?|Power of Veto|Golden Key|Immunity Idol|Diamond Pass\nHow many main friends are there in Friends?|Six|Five|Seven|Four\nWhat is the hometown of the kids in Stranger Things?|Hawkins|Derry|Hill Valley|Riverdale\nWhich show follows the Roy family's media empire?|Succession|Billions|Dynasty|Yellowstone\nOn Love Island, where do the islanders live?|A villa|A mansion house boat|A castle|A ski lodge\nWhat is Sheldon's catchphrase on The Big Bang Theory?|Bazinga|Booyah|Eureka|Gotcha\nWhich show's finale was titled \"Felina\"?|Breaking Bad|Lost|Dexter|The Wire\nWho hosted The Price Is Right before Drew Carey?|Bob Barker|Pat Sajak|Alex Trebek|Monty Hall\nOn Project Runway, what phrase does the host use when cutting a designer?|Auf Wiedersehen|Pack your knives|Sashay away|The tribe has spoken\nWhich show takes place at McKinley High with a show choir?|Glee|Euphoria|Degrassi|Saved by the Bell\nIn Seinfeld, what is Kramer's first name?|Cosmo|Carl|Leonard|Frank\nOn Jeopardy!, how must contestants phrase answers?|As a question|As a statement|In one word|In a rhyme\n=h\nWhat season of Survivor first introduced the hidden immunity idol?|Guatemala|Palau|Vanuatu|Cook Islands\nWho won the first US season of Big Brother?|Eddie McGee|Will Kirby|Lisa Donahue|Jun Song\nWhich Survivor winner was the first to win twice?|Sandra Diaz-Twine|Tyson Apostol|Parvati Shallow|Tony Vlachos\nWhat is the name of the diner in Twin Peaks?|Double R|Bob's|The Peach Pit|Arnold's\nWhich series finale ended on a sudden cut to black?|The Sopranos|Mad Men|The Wire|Six Feet Under\nWhat year did The Real World premiere on MTV?|1992|1989|1995|1998\nWho created The Wire?|David Simon|David Chase|Vince Gilligan|Aaron Sorkin\nIn Lost, what is the flight number that crashes?|Oceanic 815|Oceanic 316|Ajira 815|Pan Am 108\nWhich was the first season winner of RuPaul's Drag Race?|BeBe Zahara Benet|Tyra Sanchez|Raja|Jinkx Monsoon\nWho won the first season of The Amazing Race (US)?|Rob and Brennan|Frank and Margarita|Joe and Bill|Kevin and Drew\nIn which city is the bar from Cheers?|Boston|Chicago|Philadelphia|New York\nWho hosted the US version of Big Brother from its first season?|Julie Chen Moonves|Jeff Probst|Ryan Seacrest|Cat Deeley\nWhich sitcom featured the Bluth family?|Arrested Development|Schitt's Creek|Modern Family|Malcolm in the Middle\nWhat is Ron Swanson's department in Parks and Recreation?|Parks and Recreation|Sanitation|Public Works|City Planning\nWhich show was a spin-off of Cheers?|Frasier|Wings|Night Court|Taxi\nWhat was the first prime-time animated sitcom in the US?|The Flintstones|The Jetsons|The Simpsons|Top Cat\n#music|Music|🎵\n=e\nWho is known as the \"King of Pop\"?|Michael Jackson|Elvis Presley|Prince|Justin Timberlake\nHow many strings does a standard guitar have?|Six|Four|Five|Eight\nWhich singer had the Eras Tour?|Taylor Swift|Beyoncé|Olivia Rodrigo|Adele\nWhich band were John, Paul, George and Ringo?|The Beatles|The Rolling Stones|The Who|The Kinks\nWho sang \"Rolling in the Deep\"?|Adele|Sia|Duffy|Amy Winehouse\nWhich instrument has 88 keys?|Piano|Organ|Accordion|Harp\nWho is called the \"Queen of Soul\"?|Aretha Franklin|Whitney Houston|Tina Turner|Diana Ross\nBeyoncé was part of which group?|Destiny's Child|TLC|En Vogue|SWV\nWhich rapper's real name is Marshall Mathers?|Eminem|Drake|Nas|50 Cent\nWho sang \"Shape of You\"?|Ed Sheeran|Shawn Mendes|Harry Styles|Sam Smith\nWhich country is the band BTS from?|South Korea|Japan|China|Thailand\nWhat do you hit with sticks in a band?|Drums|Cello|Flute|Banjo\nWho sang \"Like a Virgin\"?|Madonna|Cyndi Lauper|Cher|Pat Benatar\nWhich boy band sang \"Bye Bye Bye\"?|*NSYNC|Backstreet Boys|98 Degrees|New Kids on the Block\nWho sang \"Uptown Funk\" with Mark Ronson?|Bruno Mars|Pharrell|The Weeknd|Jason Derulo\nWhich star is known for the song \"Bad Guy\"?|Billie Eilish|Lorde|Halsey|Dua Lipa\n=m\nWho was the lead singer of Queen?|Freddie Mercury|Brian May|Roger Taylor|David Bowie\nWhich album is Michael Jackson's best seller?|Thriller|Bad|Off the Wall|Dangerous\nWhich band released \"Rumours\"?|Fleetwood Mac|Eagles|Heart|ABBA\nWhat city is Motown Records named for?|Detroit|Chicago|Memphis|Cleveland\nWho released the album \"Lemonade\"?|Beyoncé|Rihanna|SZA|Solange\nWhich Nirvana song opens \"Nevermind\"?|Smells Like Teen Spirit|Come as You Are|Lithium|In Bloom\nABBA comes from which country?|Sweden|Norway|Denmark|Netherlands\nWhich Atlanta duo made \"Hey Ya!\"?|OutKast|Goodie Mob|Ying Yang Twins|Run the Jewels\nWho sang \"I Will Always Love You\" in The Bodyguard?|Whitney Houston|Mariah Carey|Toni Braxton|Celine Dion\nWho wrote \"I Will Always Love You\"?|Dolly Parton|Whitney Houston|Carole King|Linda Ronstadt\nWhat does \"forte\" mean in music?|Loud|Fast|Soft|Slow\nWhich artist was born Stefani Germanotta?|Lady Gaga|Gwen Stefani|Katy Perry|Pink\nWhich festival took place on a New York dairy farm in 1969?|Woodstock|Altamont|Monterey Pop|Glastonbury\nWho is the frontman of Coldplay?|Chris Martin|Brandon Flowers|Thom Yorke|Adam Levine\nWhich Kendrick Lamar album won a Pulitzer Prize?|DAMN.|To Pimp a Butterfly|good kid, m.A.A.d city|Mr. Morale\nHow many members were in the Spice Girls?|Five|Four|Six|Three\n=h\nWho composed \"The Four Seasons\"?|Vivaldi|Bach|Handel|Haydn\nWhat was the first music video played on MTV?|Video Killed the Radio Star|Money for Nothing|Thriller|You Better Run\nWhich composer wrote nine symphonies and went deaf?|Beethoven|Mozart|Brahms|Schubert\nWho produced most of the Beatles' records?|George Martin|Phil Spector|Brian Epstein|Quincy Jones\nWhich album by Pink Floyd has a prism on its cover?|The Dark Side of the Moon|The Wall|Animals|Wish You Were Here\nWhat is Prince's hometown?|Minneapolis|Milwaukee|Detroit|Gary\nWhich jazz trumpeter recorded \"Kind of Blue\"?|Miles Davis|Louis Armstrong|Dizzy Gillespie|Chet Baker\nHow many semitones are in an octave?|12|8|10|16\nWhich singer's backing band was the Wailers?|Bob Marley|Peter Gabriel|Jimmy Cliff|Buddy Holly\nWhat was Elton John's birth name?|Reginald Dwight|David Jones|Gordon Sumner|Declan MacManus\nWhich Lauryn Hill album won Album of the Year?|The Miseducation of Lauryn Hill|The Score|MTV Unplugged 2.0|Blunted on Reality\nWho wrote the opera \"The Magic Flute\"?|Mozart|Verdi|Wagner|Puccini\nWhich band was Ian Curtis the singer for?|Joy Division|The Cure|The Smiths|Bauhaus\nWhat tempo marking means very fast?|Presto|Largo|Andante|Adagio\nWhich artist released \"What's Going On\" in 1971?|Marvin Gaye|Stevie Wonder|Curtis Mayfield|Al Green\nWhich guitarist famously played left-handed at Woodstock?|Jimi Hendrix|Carlos Santana|Eric Clapton|Jimmy Page\n#science|Science|🔬\n=e\nWhat planet is known as the Red Planet?|Mars|Venus|Jupiter|Mercury\nWhat gas do plants take in from the air?|Carbon dioxide|Oxygen|Helium|Hydrogen\nWhat is H2O?|Water|Salt|Oxygen|Sugar\nHow many legs does a spider have?|Eight|Six|Ten|Twelve\nWhat force pulls objects toward Earth?|Gravity|Magnetism|Friction|Tension\nWhat is the largest planet in our solar system?|Jupiter|Saturn|Neptune|Earth\nWhich organ pumps blood?|Heart|Liver|Lungs|Kidney\nWhat star is at the center of our solar system?|The Sun|Polaris|Sirius|Vega\nAt what Celsius temperature does water freeze?|0|32|10|-10\nWhat is the largest animal on Earth?|Blue whale|Elephant|Giraffe|Whale shark\nWhat do bees make?|Honey|Silk|Milk|Syrup\nWhich part of a plant takes in water from soil?|Roots|Leaves|Flowers|Seeds\nWhat do you call a scientist who studies stars?|Astronomer|Astrologer|Geologist|Botanist\nHow many bones does an adult human have?|206|186|226|306\nWhat is the hard outer layer of a tooth?|Enamel|Dentin|Pulp|Cementum\nWhich animal is a mammal that can truly fly?|Bat|Flying squirrel|Ostrich|Flying fish\n=m\nWhat is the chemical symbol for gold?|Au|Ag|Gd|Go\nWhat is the powerhouse of the cell?|Mitochondria|Nucleus|Ribosome|Golgi body\nWhat is the most abundant gas in Earth's atmosphere?|Nitrogen|Oxygen|Carbon dioxide|Argon\nWhich planet has the most famous ring system?|Saturn|Uranus|Jupiter|Neptune\nWhat is the hardest natural substance?|Diamond|Quartz|Steel|Granite\nWho developed the theory of general relativity?|Albert Einstein|Isaac Newton|Niels Bohr|Max Planck\nWhat is the largest organ of the human body?|Skin|Liver|Brain|Lungs\nWhat particle has a negative charge?|Electron|Proton|Neutron|Photon\nWhat is the chemical symbol for sodium?|Na|So|Sd|S\nWhat blood type is the universal red cell donor?|O negative|AB positive|A negative|O positive\nWhat do we call a solid turning straight into gas?|Sublimation|Evaporation|Condensation|Deposition\nHow many chromosomes do most human cells have?|46|23|48|44\nWhat is the closest planet to the Sun?|Mercury|Venus|Mars|Earth\nWhich vitamin does skin make from sunlight?|Vitamin D|Vitamin C|Vitamin A|Vitamin K\nWhat scale starts at absolute zero?|Kelvin|Celsius|Fahrenheit|Richter\nWhat is the study of fungi called?|Mycology|Entomology|Virology|Phycology\n=h\nWhat is the atomic number of carbon?|6|12|8|14\nWhich element has the symbol W?|Tungsten|Wolfram blue|Vanadium|Tin\nWhat is the SI unit of electrical resistance?|Ohm|Volt|Ampere|Farad\nWho is credited with discovering penicillin?|Alexander Fleming|Louis Pasteur|Joseph Lister|Jonas Salk\nWhat is the most abundant element in the universe?|Hydrogen|Helium|Oxygen|Carbon\nWhich scientist's X-ray images were key to finding DNA's structure?|Rosalind Franklin|Marie Curie|Barbara McClintock|Lise Meitner\nWhat is the smallest bone in the human body?|Stapes|Incus|Malleus|Hyoid\nAbout how long does sunlight take to reach Earth?|8 minutes|8 seconds|80 minutes|1 day\nWhat is the pH of pure water at 25°C?|7|0|5|10\nWhich organ makes insulin?|Pancreas|Liver|Kidney|Spleen\nWhat is the only metal that is liquid at standard room temperature?|Mercury|Gallium|Lead|Zinc\nWhat type of bond shares electrons between atoms?|Covalent|Ionic|Metallic|Hydrogen\nWhich planet rotates on its side?|Uranus|Neptune|Saturn|Venus\nWhat is the name for a group of crows?|A murder|A parliament|A pride|A school\nWhat process do cells use to divide into two identical cells?|Mitosis|Meiosis|Osmosis|Mimicry\nWhat is Avogadro's number roughly?|6.02 x 10^23|3.14 x 10^8|9.81 x 10^12|1.6 x 10^-19\n#history|History|🏛️\n=e\nWho was the first President of the United States?|George Washington|Thomas Jefferson|John Adams|Abraham Lincoln\nWhich ancient people built the pyramids at Giza?|Egyptians|Romans|Greeks|Maya\nIn what year did the US declare independence?|1776|1492|1812|1865\nWhich ship carried the Pilgrims in 1620?|Mayflower|Santa Maria|Endeavour|Beagle\nWho gave the \"I Have a Dream\" speech?|Martin Luther King Jr.|Malcolm X|John F. Kennedy|John Lewis\nWho was the first person to walk on the Moon?|Neil Armstrong|Buzz Aldrin|Yuri Gagarin|John Glenn\nWhich wall fell in 1989?|Berlin Wall|Great Wall|Hadrian's Wall|Western Wall\nWho sailed across the Atlantic in 1492?|Christopher Columbus|Ferdinand Magellan|James Cook|Marco Polo\nWhich US President is on the penny?|Abraham Lincoln|George Washington|Thomas Jefferson|Franklin Roosevelt\nKnights and castles are linked to which period?|Middle Ages|Stone Age|Space Age|Bronze Age\nJulius Caesar was a leader of which ancient power?|Rome|Greece|Persia|Carthage\nWho refused to give up her bus seat in Montgomery in 1955?|Rosa Parks|Harriet Tubman|Sojourner Truth|Ruby Bridges\nWhich country gave the Statue of Liberty to the US?|France|Britain|Spain|Italy\nWhat did the Wright brothers famously build?|Airplane|Steam engine|Telephone|Automobile\nWhich raiders from Scandinavia sailed longships?|Vikings|Spartans|Samurai|Mongols\nCleopatra was a queen of which land?|Egypt|Persia|Greece|Rome\n=m\nIn what year did World War II end?|1945|1944|1946|1939\nWho was the first Emperor of Rome?|Augustus|Julius Caesar|Nero|Caligula\nWhich queen ruled Britain for most of the 1800s after 1837?|Victoria|Elizabeth I|Anne|Mary II\nWhat was the name of the first artificial satellite?|Sputnik 1|Apollo 1|Explorer 1|Vostok 1\nThe French Revolution began in which year?|1789|1776|1812|1848\nWho was Britain's Prime Minister for most of World War II?|Winston Churchill|Neville Chamberlain|Clement Attlee|Anthony Eden\nWhich city was buried by Mount Vesuvius in 79 AD?|Pompeii|Carthage|Troy|Sparta\nThe Louisiana Purchase was made from which country?|France|Spain|Britain|Mexico\nWho was the first woman to fly solo across the Atlantic?|Amelia Earhart|Bessie Coleman|Sally Ride|Harriet Quimby\nWhich civilization built Machu Picchu?|Inca|Aztec|Maya|Olmec\nIn what year did the Titanic sink?|1912|1905|1920|1898\nWho led India's Salt March?|Mahatma Gandhi|Jawaharlal Nehru|Subhas Chandra Bose|Vallabhbhai Patel\nWho was the first man in space?|Yuri Gagarin|Alan Shepard|John Glenn|Neil Armstrong\nWhich document begins with \"We the People\"?|US Constitution|Declaration of Independence|Magna Carta|Bill of Rights\nNelson Mandela became president of which country?|South Africa|Kenya|Nigeria|Zimbabwe\nWhich disease was known as the Black Death?|Plague|Cholera|Smallpox|Typhus\n=h\nIn what year did Constantinople fall to the Ottomans?|1453|1492|1204|1571\nWhat was the first state to ratify the US Constitution?|Delaware|Pennsylvania|Virginia|New Jersey\nThe Magna Carta was sealed in which year?|1215|1066|1348|1415\nWho was the longest-reigning French king?|Louis XIV|Louis XVI|Francis I|Henry IV\nWhich treaty ended World War I with Germany?|Treaty of Versailles|Treaty of Paris|Treaty of Ghent|Treaty of Utrecht\nThe Battle of Hastings took place in which year?|1066|1086|966|1166\nWho was the first Chancellor of a unified German Empire?|Otto von Bismarck|Konrad Adenauer|Paul von Hindenburg|Friedrich Ebert\nWhich empire did Mansa Musa rule?|Mali|Songhai|Ghana|Kush\nWhat year did the Western Roman Empire traditionally fall?|476|410|533|325\nWhich Chinese dynasty built much of the Great Wall seen today?|Ming|Qin|Tang|Han\nWho was the US President during the Louisiana Purchase?|Thomas Jefferson|James Madison|John Adams|James Monroe\nThe Rosetta Stone helped scholars read what?|Egyptian hieroglyphs|Cuneiform|Linear A|Maya glyphs\nThe Meiji Restoration took place in which country?|Japan|China|Korea|Thailand\nWho was the last Tsar of Russia?|Nicholas II|Alexander III|Peter III|Ivan VI\nIn which year did the American Civil War begin?|1861|1850|1865|1871\nWhich city did the Aztecs build on a lake?|Tenochtitlan|Cusco|Tikal|Teotihuacan\n#geo|Geography|🌍\n=e\nWhat is the capital of France?|Paris|Lyon|Rome|Madrid\nWhich is the largest ocean?|Pacific|Atlantic|Indian|Arctic\nWhat country is shaped like a boot?|Italy|Greece|Portugal|Chile\nWhat is the capital of Japan?|Tokyo|Kyoto|Osaka|Seoul\nOn which continent is Egypt mostly located?|Africa|Asia|Europe|South America\nHow many US states are there?|50|48|52|51\nWhich country has the maple leaf on its flag?|Canada|Austria|Switzerland|Norway\nWhat is the capital of Georgia, the US state?|Atlanta|Savannah|Augusta|Macon\nWhich desert covers much of North Africa?|Sahara|Gobi|Mojave|Kalahari\nWhich US state is made up of islands in the Pacific?|Hawaii|Alaska|Florida|Maine\nWhat river runs through London?|Thames|Seine|Danube|Tiber\nWhich is the smallest continent?|Australia|Europe|Antarctica|South America\nWhich country is home to the kangaroo?|Australia|South Africa|India|Brazil\nWhat is the capital of Italy?|Rome|Milan|Venice|Naples\nWhich state is the Grand Canyon in?|Arizona|Utah|Nevada|Colorado\nWhich country is directly south of the United States?|Mexico|Canada|Cuba|Guatemala\n=m\nWhat is the capital of Australia?|Canberra|Sydney|Melbourne|Perth\nWhat is the capital of Canada?|Ottawa|Toronto|Vancouver|Montreal\nWhich country has the city of Marrakech?|Morocco|Tunisia|Jordan|Turkey\nMount Kilimanjaro is in which country?|Tanzania|Kenya|Uganda|Ethiopia\nWhat is the longest river in South America?|Amazon|Paraná|Orinoco|Magdalena\nWhich US state has the most coastline?|Alaska|Florida|California|Louisiana\nWhat is the smallest country in the world?|Vatican City|Monaco|San Marino|Nauru\nWhich mountain range separates Europe and Asia in Russia?|Urals|Alps|Caucasus Minor|Carpathians\nWhat is the capital of Brazil?|Brasília|Rio de Janeiro|São Paulo|Salvador\nWhich strait separates Spain from Morocco?|Gibraltar|Bosphorus|Hormuz|Messina\nWhich Great Lake lies entirely within the US?|Lake Michigan|Lake Superior|Lake Erie|Lake Huron\nIn which country is Petra?|Jordan|Egypt|Lebanon|Iraq\nWhat is the capital of Turkey?|Ankara|Istanbul|Izmir|Antalya\nWhich country has the city of Kyoto?|Japan|China|Vietnam|South Korea\nThe Atacama Desert is mainly in which country?|Chile|Peru|Argentina|Mexico\nWhich river runs through Cairo?|Nile|Tigris|Jordan|Niger\n=h\nWhat is the capital of Mongolia?|Ulaanbaatar|Astana|Bishkek|Tashkent\nWhat is the capital of New Zealand?|Wellington|Auckland|Christchurch|Hamilton\nWhich is the deepest lake in the world?|Lake Baikal|Lake Tanganyika|Crater Lake|Caspian Sea\nWhich African country was formerly called Abyssinia?|Ethiopia|Eritrea|Sudan|Ghana\nWhat is the capital of Switzerland's federal government?|Bern|Zurich|Geneva|Basel\nWhich country has the most time zones, counting overseas territories?|France|Russia|United States|United Kingdom\nWhat is the largest island in the Mediterranean?|Sicily|Sardinia|Cyprus|Crete\nWhich two countries are doubly landlocked?|Liechtenstein and Uzbekistan|Austria and Nepal|Bolivia and Paraguay|Mali and Chad\nWhat is the capital of Burkina Faso?|Ouagadougou|Bamako|Niamey|Lomé\nWhich river flows through the most countries?|Danube|Nile|Amazon|Rhine\nWhat is the capital of Myanmar?|Naypyidaw|Yangon|Mandalay|Vientiane\nWhich US state borders only one other state?|Maine|Florida|Washington|Rhode Island\nWhat is the capital of Kazakhstan?|Astana|Almaty|Tashkent|Bishkek\nWhich country owns Greenland?|Denmark|Norway|Iceland|Canada\nWhat is the highest mountain in South America?|Aconcagua|Chimborazo|Huascarán|Cotopaxi\nWhich sea has no coastline on land?|Sargasso Sea|Coral Sea|Ross Sea|Timor Sea\n#sports|Sports|🏆\n=e\nHow many players per team are on the court in basketball?|Five|Six|Seven|Four\nIn which sport do you score a touchdown?|American football|Rugby league|Soccer|Hockey\nWhat sport uses a racket and shuttlecock?|Badminton|Tennis|Squash|Pickleball\nHow many holes are in a standard round of golf?|18|9|12|21\nWhich sport is known as \"the beautiful game\"?|Soccer|Tennis|Cricket|Basketball\nHow often are the Summer Olympics held?|Every four years|Every two years|Every three years|Every five years\nWhat is Michael Jordan's famous number?|23|33|45|6\nIn bowling, what is knocking all pins down on the first ball?|Strike|Spare|Split|Turkey\nWhich Atlanta team plays in the NBA?|Hawks|Falcons|Braves|Dream\nHow many points is a free throw worth?|1|2|3|4\nIn baseball, how many strikes make an out?|Three|Two|Four|Five\nWhich sport is played at Wimbledon?|Tennis|Golf|Cricket|Polo\nWhat color card sends a soccer player off?|Red|Yellow|Blue|Black\nWhich sport uses a puck?|Ice hockey|Field hockey|Lacrosse|Curling\nHow many points is a shot from beyond the arc in basketball?|3|2|4|1\nWhich sport has a pitcher and a catcher?|Baseball|Cricket|Golf|Tennis\n=m\nHow many players per side are on the court in volleyball (indoor)?|Six|Five|Seven|Four\nWhich country has won the most men's FIFA World Cups?|Brazil|Germany|Italy|Argentina\nWhat is the NHL championship trophy?|Stanley Cup|Lombardi Trophy|Larry O'Brien Trophy|Commissioner's Trophy\nHow long is a marathon, roughly?|26.2 miles|20 miles|30 miles|24.8 miles\nWhich boxer was born Cassius Clay?|Muhammad Ali|Joe Frazier|George Foreman|Sugar Ray Leonard\nWhat is three strikes in a row called in bowling?|Turkey|Hat trick|Eagle|Triple crown\nWhich swimmer has won the most Olympic gold medals?|Michael Phelps|Mark Spitz|Katie Ledecky|Ryan Lochte\nWhich city's baseball team is the Braves?|Atlanta|Cincinnati|Cleveland|Milwaukee\nIn golf, what is one under par on a hole?|Birdie|Eagle|Bogey|Albatross\nWho holds the men's 100m world record?|Usain Bolt|Tyson Gay|Yohan Blake|Carl Lewis\nHow high is a regulation NBA rim?|10 feet|9 feet|11 feet|12 feet\nIn which sport would you find a \"scrum\"?|Rugby|Lacrosse|Water polo|Handball\nHow many players per team are on a soccer pitch?|11|10|9|12\nWhat is zero called in tennis?|Love|Nil|Duck|Blank\nHow many points is a touchdown worth before the extra point?|6|7|3|5\nWhich sport awards a green jacket to a champion?|Golf|Horse racing|Tennis|Cycling\n=h\nWho scored 100 points in a single NBA game?|Wilt Chamberlain|Kobe Bryant|Michael Jordan|Elgin Baylor\nWhich city hosted the first modern Olympics in 1896?|Athens|Paris|London|Rome\nHow many dimples does a golf ball usually have, roughly?|300 to 500|50 to 100|100 to 200|900 to 1000\nWhich country invented volleyball?|United States|Brazil|Italy|Japan\nWho was the first NFL team to win the Super Bowl?|Green Bay Packers|Kansas City Chiefs|New York Jets|Dallas Cowboys\nWhat is the diameter of a basketball hoop?|18 inches|16 inches|20 inches|22 inches\nIn tennis, which Grand Slam is played on clay?|French Open|US Open|Wimbledon|Australian Open\nWho has the most Grand Slam singles titles in the Open Era among women?|Serena Williams|Steffi Graf|Martina Navratilova|Chris Evert\nWhat year was the WNBA's first season?|1997|1992|2000|1989\nWhich NHL player is called \"The Great One\"?|Wayne Gretzky|Mario Lemieux|Bobby Orr|Gordie Howe\nIn Major League Baseball, how many feet apart are the bases?|90|60|75|100\nWhich horse won the 1973 Triple Crown?|Secretariat|Seabiscuit|Man o' War|Seattle Slew\nIn snooker, what is the black ball worth?|7|5|6|8\nWhich country hosted the first men's FIFA World Cup?|Uruguay|Italy|Brazil|France\nHow many events are in a decathlon?|10|7|8|12\nWhich NBA team did Bill Russell play for?|Boston Celtics|Los Angeles Lakers|New York Knicks|St. Louis Hawks\n#food|Food & Drink|🍹\n=e\nWhat is the main ingredient in guacamole?|Avocado|Cucumber|Peas|Lime\nWhich country is sushi most associated with?|Japan|China|Korea|Vietnam\nWhat fruit are raisins made from?|Grapes|Plums|Figs|Dates\nWhat spirit is in a margarita?|Tequila|Rum|Vodka|Gin\nWhich nut is used in classic pesto?|Pine nut|Walnut|Peanut|Cashew\nWhat is tofu made from?|Soybeans|Rice|Wheat|Chickpeas\nWhich spirit is in a mojito?|Rum|Gin|Whiskey|Tequila\nWhat food do you get by churning cream?|Butter|Cheese|Yogurt|Custard\nWhat is the main ingredient in hummus?|Chickpeas|Lentils|White beans|Peas\nWhich meal is usually eaten first in the day?|Breakfast|Supper|Dinner|Lunch\nWhat grain is a risotto made from?|Rice|Barley|Couscous|Orzo\nWhich drink is made from fermented grapes?|Wine|Beer|Cider|Mead\nWhich curved yellow fruit do you peel before eating?|Banana|Lemon|Pineapple|Mango\nWhat is the main ingredient in an omelet?|Eggs|Flour|Potatoes|Rice\nWhich country is pizza most associated with?|Italy|Greece|France|Spain\nWhat is dried plum called?|Prune|Raisin|Date|Fig\n=m\nWhat liqueur gives an Aperol Spritz its name?|Aperol|Campari|Cynar|Amaro\nWhich cheese is traditional on a Margherita pizza?|Mozzarella|Parmesan|Provolone|Ricotta\nWhat spirit must be made mostly from blue agave?|Tequila|Mezcal|Pisco|Cachaça\nWhich spice comes from crocus flowers?|Saffron|Turmeric|Paprika|Cardamom\nWhat are the base spirit and mixer in a Moscow Mule?|Vodka and ginger beer|Rum and cola|Gin and tonic|Whiskey and ginger ale\nWhat is a mirepoix made of?|Onion, carrot, celery|Onion, pepper, celery|Garlic, ginger, scallion|Tomato, basil, garlic\nBourbon must be made mostly from which grain?|Corn|Rye|Barley|Wheat\nWhich pastry is used for éclairs?|Choux|Puff|Filo|Shortcrust\nWhich country is the origin of paella?|Spain|Portugal|Italy|Mexico\nWhat makes bread rise?|Yeast|Salt|Sugar|Oil\nWhat sweet syrup is grenadine traditionally made from?|Pomegranate|Cherry|Raspberry|Strawberry\nWhich mother sauce starts with butter, flour and milk?|Béchamel|Velouté|Hollandaise|Espagnole\nWhat is the main spirit in a daiquiri?|Rum|Tequila|Gin|Vodka\nWhich vegetable is used to make traditional sauerkraut?|Cabbage|Cucumber|Beet|Turnip\nWhat is calamari?|Squid|Octopus|Clam|Eel\nWhich fruit gives a Bellini its flavor?|Peach|Strawberry|Mango|Pear\n=h\nWhat is the Scoville scale used to measure?|Chili heat|Sweetness|Acidity|Alcohol strength\nWhich spirit is the base of a Negroni along with Campari and sweet vermouth?|Gin|Vodka|Rum|Rye\nWhat is the Japanese word for the savory \"fifth taste\"?|Umami|Kokumi|Wasabi|Dashi\nWhich country produces the most coffee?|Brazil|Colombia|Vietnam|Ethiopia\nWhich sauce is made from egg yolks, butter and lemon?|Hollandaise|Béchamel|Marinara|Chimichurri\nWhich grape is Chablis made from?|Chardonnay|Sauvignon Blanc|Riesling|Chenin Blanc\nWhat is the French term for cutting into thin matchsticks?|Julienne|Brunoise|Chiffonade|Batonnet\nWhich bitter ingredient flavors tonic water?|Quinine|Wormwood|Gentian|Hops\nWhat fruit is the base of the liqueur maraschino?|Marasca cherry|Plum|Apricot|Blackcurrant\nWhich cheese is traditionally used in tiramisu?|Mascarpone|Ricotta|Cream cheese|Fontina\nWhat does \"proof\" equal in US alcohol labeling?|Twice the ABV|Half the ABV|The ABV|Ten times the ABV\nWhich herb is the key flavor in classic Genovese pesto?|Basil|Parsley|Sage|Oregano\nWhich country does feta cheese come from?|Greece|Turkey|Bulgaria|Italy\nWhat is the Italian word for firm-to-the-bite pasta?|Al dente|Al forno|Al fresco|Antipasto\nWhat is ghee?|Clarified butter|Fermented milk|Sesame paste|Rendered lard\nWhich nut is in marzipan?|Almond|Hazelnut|Pistachio|Walnut\n#pop|Pop Culture|✨\n=e\nWhat app is known for short videos and the \"For You\" page?|TikTok|Snapchat|Pinterest|LinkedIn\nWhat color is Barbie famous for?|Pink|Purple|Red|Blue\nWhich video game series stars a plumber named Mario?|Super Mario Bros.|Sonic the Hedgehog|Crash Bandicoot|Mega Man\nWhich company makes the iPhone?|Apple|Samsung|Google|Sony\nWhat block-building game has Creepers?|Minecraft|Roblox|Fortnite|Terraria\nWhat yellow creature is Pokémon's mascot?|Pikachu|Charmander|Eevee|Psyduck\nWhich game has a \"Victory Royale\"?|Fortnite|Apex Legends|Overwatch|Valorant\nWhat does \"LOL\" mean?|Laughing out loud|Lots of luck|Living our lives|Look out later\nWhich website is known for uploading and watching videos?|YouTube|Wikipedia|Reddit|eBay\nWhat does a \"selfie\" mean?|A photo of yourself|A video call|A short story|A private message\nWhich fast food chain has golden arches?|McDonald's|Burger King|Wendy's|Sonic\nIn Monopoly, what do you collect when passing GO?|$200|$100|$500|$50\nWhich mouse is Disney's mascot?|Mickey|Jerry|Stuart|Speedy\nWhat does a red heart emoji usually mean?|Love|Anger|Sleepy|Confused\nWhich app is mainly for sharing photos and Reels?|Instagram|Slack|Zoom|Venmo\nWhat is Batman's city?|Gotham|Metropolis|Central City|Star City\n=m\nWhat year did the first iPhone go on sale?|2007|2005|2009|2010\nWhich 2023 pair of movies formed \"Barbenheimer\"?|Barbie and Oppenheimer|Barbie and Dune|Wonka and Oppenheimer|Barbie and Napoleon\nWhich social app was formerly called Twitter?|X|Threads|Bluesky|Mastodon\nIn the board game Clue, which of these is a weapon?|Candlestick|Hammer|Sword|Poison\nWhat is the name of the princess in The Legend of Zelda?|Zelda|Peach|Daisy|Samus\nWho founded Facebook from a Harvard dorm with friends?|Mark Zuckerberg|Jack Dorsey|Evan Spiegel|Kevin Systrom\nHow many squares are on a chessboard?|64|48|81|100\nIn the dress debate of 2015, people saw white and gold or what?|Blue and black|Red and green|Pink and grey|Purple and yellow\nWhich toy cube has six colored faces?|Rubik's Cube|Bop It|Simon|Etch A Sketch\nIn Scrabble, how many points is a Z?|10|8|5|12\nWhich console did Nintendo release in 2017?|Switch|Wii U|3DS|GameCube\nWhat game shouts \"Uno\" when you have how many cards?|One|Two|Zero|Three\nWhich company owns Instagram?|Meta|Google|Snap|ByteDance\nWhich game has you find the impostor on a spaceship?|Among Us|Fall Guys|Halo|Portal\nIn Pac-Man, what lets you eat the ghosts?|Power pellet|Warp star|Super mushroom|Gold ring\nWhich word game gives you six tries at five letters?|Wordle|Boggle|Hangman|Scrabble\n=h\nWhat was the first video uploaded to YouTube called?|Me at the zoo|Hello world|Charlie bit my finger|First upload\nWhere was Alexey Pajitnov working when he created Tetris?|Soviet Academy of Sciences|Nintendo|Atari|Sega\nIn what year did Wikipedia launch?|2001|1998|2004|2006\nWhat was Google's original working name?|BackRub|PageSearch|Googol Box|LinkRank\nHow many total tiles come in English Scrabble?|100|98|108|120\nWhich was the first Pokémon in the National Pokédex?|Bulbasaur|Pikachu|Mew|Charmander\nWhat is the highest possible score in ten-pin bowling?|300|200|270|360\nWhich toy was originally sold as wallpaper cleaner?|Play-Doh|Silly Putty|Slinky|Lincoln Logs\nWhat is the Konami Code's first input?|Up|Down|Left|A\nWhich social network did Tom famously greet every new user on?|MySpace|Friendster|Bebo|Orkut\nWhat color is the Monopoly property Boardwalk?|Dark blue|Green|Red|Purple\nIn the classic card game Uno, what does a Wild Draw card make the next player draw?|Four|Two|Six|Eight\nIn what year did YouTube launch?|2005|2003|2007|2008\nWhat was Nintendo's first business?|Playing cards|Toy cars|Radios|Cameras\nWhich short video app closed in 2017?|Vine|Musical.ly|Periscope|Byte\nWhat is the best-selling video game of all time?|Minecraft|Tetris Effect: Connected|Grand Theft Auto V|Wii Sports\n#books|Books & Words|📚\n=e\nWho wrote the Harry Potter books?|J.K. Rowling|Roald Dahl|Suzanne Collins|C.S. Lewis\nWho wrote \"Romeo and Juliet\"?|William Shakespeare|Charles Dickens|Jane Austen|Mark Twain\nWhich author created the Cat in the Hat?|Dr. Seuss|Maurice Sendak|Eric Carle|Beatrix Potter\nWhat is the opposite of \"ancient\"?|Modern|Old|Antique|Classic\nWho wrote \"Charlie and the Chocolate Factory\"?|Roald Dahl|A.A. Milne|E.B. White|Lewis Carroll\nWhich bear loves honey?|Winnie-the-Pooh|Paddington|Baloo|Yogi\nIn \"Charlotte's Web\", what is Charlotte?|A spider|A pig|A rat|A goose\nWhat is a word that means the same as another word?|Synonym|Antonym|Homonym|Acronym\nWho wrote \"The Hunger Games\"?|Suzanne Collins|Veronica Roth|Stephenie Meyer|James Dashner\nWhich detective lives at 221B Baker Street?|Sherlock Holmes|Hercule Poirot|Sam Spade|Inspector Morse\nHow many letters are in the English alphabet?|26|24|28|25\nWhich girl follows a white rabbit to Wonderland?|Alice|Dorothy|Wendy|Matilda\nWhich wooden puppet's nose grows when he lies?|Pinocchio|Geppetto|Pinhead|Tintin\nWhat is the opposite of \"begin\"?|End|Start|Open|Launch\nWho is the green grump who stole Christmas?|The Grinch|Scrooge|The Lorax|Oscar\nWhich boy never grows up?|Peter Pan|Tom Sawyer|Oliver Twist|Huck Finn\n=m\nWho wrote \"Pride and Prejudice\"?|Jane Austen|Charlotte Brontë|Emily Brontë|George Eliot\nWho wrote \"1984\"?|George Orwell|Aldous Huxley|Ray Bradbury|H.G. Wells\nWho wrote \"To Kill a Mockingbird\"?|Harper Lee|Flannery O'Connor|Truman Capote|Carson McCullers\nWho wrote \"Beloved\"?|Toni Morrison|Alice Walker|Maya Angelou|Zora Neale Hurston\nWhat is the first book of The Chronicles of Narnia to be published?|The Lion, the Witch and the Wardrobe|The Magician's Nephew|Prince Caspian|The Silver Chair\nWho wrote \"The Great Gatsby\"?|F. Scott Fitzgerald|Ernest Hemingway|John Steinbeck|William Faulkner\nWhat is a word that reads the same backwards?|Palindrome|Anagram|Oxymoron|Pangram\nWhich Atlanta author wrote \"Gone with the Wind\"?|Margaret Mitchell|Alice Walker|Pat Conroy|Anne Rivers Siddons\nWho wrote \"Frankenstein\"?|Mary Shelley|Bram Stoker|Edgar Allan Poe|Percy Shelley\nIn \"Moby-Dick\", what is Moby Dick?|A white whale|A ship|A captain|A harpoon\nWho created Hercule Poirot?|Agatha Christie|Arthur Conan Doyle|Dorothy L. Sayers|P.D. James\n\"Big Brother is watching you\" comes from which novel?|1984|Brave New World|Fahrenheit 451|The Trial\nWho wrote \"A Christmas Carol\"?|Charles Dickens|Mark Twain|Thomas Hardy|Oscar Wilde\nWho wrote \"The Hobbit\"?|J.R.R. Tolkien|C.S. Lewis|George R.R. Martin|Terry Pratchett\nWhat do you call a comparison using \"like\" or \"as\"?|Simile|Metaphor|Idiom|Irony\nWho wrote \"Dracula\"?|Bram Stoker|Mary Shelley|Anne Rice|H.P. Lovecraft\n=h\nWho wrote \"One Hundred Years of Solitude\"?|Gabriel García Márquez|Jorge Luis Borges|Isabel Allende|Mario Vargas Llosa\nWhat is the opening narrator's name in \"Moby-Dick\"?|Ishmael|Ahab|Starbuck|Queequeg\nWho wrote \"Invisible Man\" (1952)?|Ralph Ellison|James Baldwin|Richard Wright|H.G. Wells\nWhat is the term for a word that imitates a sound?|Onomatopoeia|Alliteration|Euphemism|Hyperbole\nWho wrote \"The Canterbury Tales\"?|Geoffrey Chaucer|John Milton|Thomas Malory|Edmund Spenser\nWhat is a sentence using every letter called?|Pangram|Palindrome|Lipogram|Anagram\nWho wrote \"Their Eyes Were Watching God\"?|Zora Neale Hurston|Toni Morrison|Nella Larsen|Gwendolyn Brooks\nIn Dante's \"Inferno\", who is his first guide?|Virgil|Beatrice|Homer|Ovid\nWhich Russian wrote \"Crime and Punishment\"?|Dostoevsky|Tolstoy|Chekhov|Turgenev\nWhat is the term for a word formed from another's letters?|Anagram|Acronym|Eponym|Portmanteau\nWho wrote \"Mrs Dalloway\"?|Virginia Woolf|E.M. Forster|Katherine Mansfield|Edith Wharton\n\"Brunch\" is an example of what kind of word?|Portmanteau|Onomatopoeia|Eponym|Palindrome\nWho wrote \"Don Quixote\"?|Miguel de Cervantes|Lope de Vega|Dante|Voltaire\nWhich Shakespeare play features Iago?|Othello|Hamlet|Macbeth|King Lear\nWho wrote \"Fahrenheit 451\"?|Ray Bradbury|Isaac Asimov|Philip K. Dick|Kurt Vonnegut\nWho wrote \"The Color Purple\"?|Alice Walker|Toni Morrison|Maya Angelou|Octavia Butler\n";
-const PACKS = [];
-(()=>{let p,d;for(const l of RAW.split('\n')){if(!l)continue;
-  if(l[0]==='#'){const [id,name,icon]=l.slice(1).split('|');p={id,name,icon,e:[],m:[],h:[]};PACKS.push(p)}
-  else if(l[0]==='=')d=l[1];
-  else{const [q,a,...w]=l.split('|');p[d].push({q,a,w})}}})();
+const RAW = "#film|Behind the Camera\nOrson Welles shared the \"Citizen Kane\" screenplay Oscar with this writer|Herman J. Mankiewicz|Mankiewicz\nBong Joon-ho's \"Parasite\" was the first film not in this language to win Best Picture|English\nThis director shot \"Boyhood\" over about 12 years with the same cast|Richard Linklater|Linklater\nThis editor has cut Martin Scorsese's features for decades and won an Oscar for \"Raging Bull\"|Thelma Schoonmaker|Schoonmaker\nThis cinematographer won three Oscars in a row, for \"Gravity\", \"Birdman\" and \"The Revenant\"|Emmanuel Lubezki|Lubezki;Chivo\n#film|Name the Film\nA briefcase with unseen glowing contents, a $5 milkshake and a dance at Jack Rabbit Slim's|Pulp Fiction\nA spinning top, a hallway fight with no fixed gravity and a team led by Dom Cobb|Inception\nA Coen brothers kidnapping scheme, a pregnant police chief named Marge and a wood chipper|Fargo\nThis 1950 Billy Wilder film is narrated by a man floating dead in a swimming pool|Sunset Boulevard|Sunset Blvd\nA stalker guides a writer and a professor into \"the Zone\" in this Tarkovsky film|Stalker\n#film|Famous Debuts\nDavid Lynch spent years making this black and white debut about Henry Spencer|Eraserhead\n\"Reservoir Dogs\" was the first feature from this director|Quentin Tarantino|Tarantino\nGreta Gerwig's first film as solo director followed a Sacramento senior with this self-given name|Lady Bird|Christine\nRyan Coogler's debut feature told the story of Oscar Grant at this Oakland BART station|Fruitvale|Fruitvale Station\nThis Sofia Coppola debut adapted a Jeffrey Eugenides novel about the Lisbon sisters|The Virgin Suicides|Virgin Suicides\n#film|Animation Vault\nIn \"Up\", this is the name of Carl's late wife|Ellie\nBrad Bird directed this 1999 film about a boy and a huge robot from space|The Iron Giant|Iron Giant\nDisney's first full-length animated feature premiered in this year|1937\nStudio Ghibli's \"Spirited Away\" heroine is renamed this by the witch Yubaba|Sen\nThis Irish studio made \"The Secret of Kells\" and \"Wolfwalkers\"|Cartoon Saloon\n#film|Oscar History\nThis 1976 boxing film beat \"Taxi Driver\" and \"Network\" for Best Picture|Rocky\nThis film was wrongly announced as Best Picture before \"Moonlight\" got the award|La La Land\nShe was the first Black performer to win an Oscar, for \"Gone with the Wind\"|Hattie McDaniel|McDaniel\nThe third film to sweep 11 Oscars was this 2003 fantasy|The Return of the King|Return of the King;Lord of the Rings The Return of the King\nThis actor declined the Best Actor Oscar for \"Patton\"|George C. Scott|Scott\n#tv|Survivor Deep Cuts\nThe first season of Survivor was filmed on Pulau Tiga, an island belonging to this country|Malaysia\nIn the first season, this contestant gave the \"snake and rat\" jury speech|Sue Hawk|Sue\nThis \"Heroes vs. Villains\" castaway handed Russell Hantz's side a loss by winning the title|Sandra Diaz-Twine|Sandra\nThe \"Black Widow Brigade\" blindsided several men in Micronesia, the season billed as Fans vs. this|Favorites\nThis Survivor: Cagayan winner was a police officer who kept his job quiet|Tony Vlachos|Tony\n#tv|Big Brother House\nIn Big Brother, the two or more players put up for eviction are said to be \"on\" this|The block|block\nThe UK and US shows take their title from a character in this George Orwell novel|1984|Nineteen Eighty-Four\nThis Big Brother 10 winner ran the \"Renegades\" alliance with Memphis|Dan Gheesling|Dan\nThis Big Brother 16 winner was a police officer who hid his job|Derrick Levasseur|Derrick\nThis Dutch producer's company gave the original Big Brother the second half of the name Endemol|John de Mol|de Mol\n#tv|Prestige TV\nThe Byrde family launders cartel money at this lake region in Missouri|Ozarks|The Ozarks;Lake of the Ozarks;Ozark\nThis HBO series set its first season in Baltimore's drug trade and police department|The Wire|Wire\n\"Mad Men\" follows Don Draper, whose real name is this|Dick Whitman|Richard Whitman\nIn \"Succession\", the family company is Waystar this|Royco\nThe Dharma Initiative built research stations on the island in this series|Lost\n#tv|Sitcom Details\n\"Seinfeld\" characters George Costanza was largely based on this co-creator|Larry David|David\n\"30 Rock\" boss Jack Donaghy is played by this actor|Alec Baldwin|Baldwin\nIn \"The Office\", Michael Scott's screenplay hero is Agent Michael this|Scarn\nIn \"Friends\", Ross keeps a pet monkey with this name|Marcel\nThe Banks family's butler on \"The Fresh Prince of Bel-Air\" has this first name|Geoffrey|Jeffrey\n#tv|Reality Firsts\nThis MTV show put seven strangers in a New York loft in 1992|The Real World|Real World\nThe first Bachelorette was this former Bachelor contestant and physical therapist|Trista Rehn|Trista;Trista Sutter\nThe British singing show \"Pop Idol\" led to this American version in 2002|American Idol\nMark Burnett adapted Survivor from a Swedish format with this title|Expedition Robinson|Robinson\nThis 1973 PBS documentary series on the Loud family is often called the first reality show|An American Family|American Family\n#music|Album Cuts\nRadiohead's 1997 album featuring \"Paranoid Android\"|OK Computer\nKanye West recorded much of this 2010 album in Hawaii; it includes \"Runaway\"|My Beautiful Dark Twisted Fantasy|MBDTF\nFrank Ocean's album with \"Pyramids\" and \"Thinkin Bout You\"|Channel Orange\nThis Joni Mitchell album includes \"A Case of You\" and \"River\"|Blue\nThis Stevie Wonder double album opens with \"Love's in Need of Love Today\"|Songs in the Key of Life\n#music|Before They Were Solo\nHarry Styles came up in this boy band|One Direction|1D\nLauryn Hill, Wyclef Jean and Pras made up this trio|Fugees|The Fugees\nBefore solo fame, Björk sang lead for this Icelandic band|The Sugarcubes|Sugarcubes\nLionel Richie sang with this Tuskegee group|Commodores|The Commodores\nPeter Gabriel was the original frontman of this prog rock band|Genesis\n#music|Music Theory\nThis clef is also called the G clef|Treble\nThe number of sharps in the key signature of D major|2|two\nA sudden stress on the weak beat is known by this term|Syncopation\nThe relative minor of C major|A minor|Am\nThis Italian term tells string players to pluck instead of bow|Pizzicato\n#music|Hip-Hop History\nThis DJ's 1973 Bronx party at 1520 Sedgwick Avenue is often cited as hip-hop's birth|DJ Kool Herc|Kool Herc;Herc\nThe Sugarhill Gang's 1979 hit that brought rap to the charts|Rapper's Delight|Rappers Delight\nThis Atlanta group released \"Southernplayalisticadillacmuzik\" in 1994|OutKast\nNas's 1994 debut album|Illmatic\nThis producer, born James Yancey, made the album \"Donuts\"|J Dilla|Dilla;Jay Dee\n#music|Classical Minds\nBeethoven's Ninth ends with a setting of a poem by this German writer|Schiller|Friedrich Schiller\nThis composer wrote the \"1812 Overture\"|Tchaikovsky|Pyotr Ilyich Tchaikovsky\nThis Czech composer wrote the \"New World\" Symphony|Dvorak|Antonin Dvorak\nErik Satie's three slow, famous piano pieces share this title|Gymnopédies|Gymnopedie\n\"The Rite of Spring\" caused an uproar at its 1913 Paris premiere; name its composer|Stravinsky|Igor Stravinsky\n#science|The Periodic Table\nBromine is one of two elements that are liquid at standard conditions; this is the other|Mercury|Hg\nThis element, atomic number 43, was the first to be made artificially|Technetium\nThe Swedish village of Ytterby lends its name to yttrium, terbium, erbium and this fourth element|Ytterbium\nThis noble gas has atomic number 2|Helium\nThe element with the symbol Sb|Antimony\n#science|Inside the Body\nThese cell fragments help blood clot|Platelets|thrombocytes\nThe longest bone in the human body|Femur|thigh bone\nThe tiny air sacs where gas exchange happens in the lungs|Alveoli\nThis nerve, the tenth cranial nerve, wanders from the brainstem to the gut|Vagus|vagus nerve\nThe part of the brain that coordinates balance and fine movement|Cerebellum\n#science|Space\nThis spacecraft, launched in 1977, was the first to enter interstellar space|Voyager 1|Voyager\nThe largest moon of Saturn|Titan\nThe boundary around a black hole from which nothing escapes|Event horizon\nThe galaxy on a collision course with the Milky Way|Andromeda|M31\nThe volcano on Mars that is the tallest known in the solar system|Olympus Mons\n#science|Great Minds\nHis finches from the Galápagos helped shape a theory of natural selection|Charles Darwin|Darwin\nShe won Nobel Prizes in both physics and chemistry|Marie Curie|Curie\nThis Austrian monk worked out inheritance with pea plants|Gregor Mendel|Mendel\nThis physicist's cat is both alive and dead in a famous thought experiment|Schrodinger|Erwin Schrodinger\nThis English mathematician wrote what is often called the first computer program, in the 1840s|Ada Lovelace|Lovelace\n#science|Animal Kingdom\nThis egg-laying mammal has a duck-like bill and venomous spurs in males|Platypus\nThe fastest animal on Earth in a dive|Peregrine falcon|Peregrine\nThe number of hearts an octopus has|3|three\nA group of flamingos is called this|Flamboyance\nThese microscopic \"water bears\" can survive the vacuum of space|Tardigrades|Tardigrade\n#history|Ancient World\nThe Athenian lawgiver whose name now means very harsh|Draco|Dracon\nThis Carthaginian general crossed the Alps with elephants|Hannibal\nThe Hanging Gardens are linked to this Mesopotamian city|Babylon\nThis Macedonian king was tutored by Aristotle|Alexander the Great|Alexander;Alexander III\nIn 490 BC the Athenians beat the Persians at this battle|Marathon\n#history|Wars and Treaties\nThe 1815 battle where Napoleon was finally defeated|Waterloo\nThe English and French fought this long war from 1337 to 1453|Hundred Years War|Hundred Years' War\nThis 1648 peace ended the Thirty Years' War|Peace of Westphalia|Westphalia;Treaty of Westphalia\nThe 1494 treaty that split the New World between Spain and Portugal|Treaty of Tordesillas|Tordesillas\nThe 1905 war between Russia and Japan was ended by a treaty signed in this New Hampshire town|Portsmouth\n#history|American Past\nThis 1803 case established judicial review|Marbury v. Madison|Marbury vs Madison;Marbury\nThe number of amendments in the Bill of Rights|10|ten\nThe only US President to serve more than two terms|Franklin D. Roosevelt|FDR;Franklin Roosevelt;Roosevelt\nThis 1896 ruling upheld \"separate but equal\"|Plessy v. Ferguson|Plessy vs Ferguson;Plessy\nThe President in office when Secretary of State William Seward bought Alaska|Andrew Johnson|Johnson\n#history|Rulers\nThe Mongol leader born Temujin|Genghis Khan|Chinggis Khan\nThis female pharaoh built a great temple at Deir el-Bahari|Hatshepsut\nThis Russian empress took power from her husband Peter III in 1762|Catherine the Great|Catherine II;Catherine\nThis Frankish king was crowned emperor on Christmas Day in 800|Charlemagne|Charles the Great\nThe Aztec emperor who met Cortés|Moctezuma|Montezuma;Moctezuma II;Montezuma II\n#history|Turning Points\nThe year the Berlin Wall fell|1989\nGutenberg's printing press was developed in this German city|Mainz\nThe 1969 New York uprising that became a landmark for gay rights|Stonewall|Stonewall riots\nThe ship that carried Charles Darwin around the world|HMS Beagle|Beagle\nThe assassination of this archduke in Sarajevo helped start World War I|Franz Ferdinand|Archduke Franz Ferdinand\n#geo|Capital Challenge\nThe capital of Slovenia|Ljubljana\nThe capital of Iceland|Reykjavik\nThe capital of Uruguay|Montevideo\nThe capital of Bhutan|Thimphu\nThe capital of Eritrea|Asmara\n#geo|Water Everywhere\nThe canal linking the Mediterranean to the Red Sea|Suez Canal|Suez\nThe strait between Alaska and Russia|Bering Strait|Bering\nThe sea that lies between Italy and the Balkans|Adriatic|Adriatic Sea\nThe river that runs through Baghdad|Tigris\nThis lake, shared by Peru and Bolivia, is often called the highest navigable lake|Lake Titicaca|Titicaca\n#geo|Borders\nThe only country that borders both France and Portugal|Spain\nThis country completely surrounds Lesotho|South Africa\nThe long, thin country between Peru and Argentina along the Pacific|Chile\nThe number of countries that border Germany|9|nine\nThe tiny Russian territory wedged between Poland and Lithuania|Kaliningrad\n#geo|Atlanta and Georgia\nThe river that forms part of Georgia's border with South Carolina|Savannah River|Savannah\nThe year Atlanta hosted the Summer Olympics|1996\nAtlanta's earlier name, marking the end of a rail line|Terminus\nThe huge granite dome east of Atlanta|Stone Mountain\nThe swamp in south Georgia that is one of the largest in North America|Okefenokee|Okefenokee Swamp\n#geo|Peaks and Deserts\nThe desert that stretches across Mongolia and northern China|Gobi\nThe mountain range that contains K2|Karakoram\nThe highest mountain in North America|Denali|Mount McKinley;McKinley\nThe largest hot desert in the world|Sahara\nThe highest peak in the Alps|Mont Blanc\n#sports|Hoops History\nThe year the NBA added the three-point line, counting by the season's first calendar year|1979\nThe inventor of basketball|James Naismith|Naismith\nThis team drafted Michael Jordan in 1984|Chicago Bulls|Bulls\nThe NBA's all-time assists leader|John Stockton|Stockton\nThe WNBA team that won the league's first four titles|Houston Comets|Comets\n#sports|The Gridiron\nThis team went undefeated through the 1972 season and Super Bowl|Miami Dolphins|Dolphins\nThe city where the Falcons lost a 28 to 3 lead in Super Bowl LI|Houston\nThe trophy given to the Super Bowl winner is named for him|Vince Lombardi|Lombardi\nThe quarterback drafted 199th in 2000|Tom Brady|Brady\nThe number of points for a safety|2|two\n#sports|Olympic Moments\nThis sprinter won four golds at the 1936 Berlin Games|Jesse Owens|Owens\nThe US hockey win over the Soviets in 1980 is known by this nickname|Miracle on Ice\nThe number of rings on the Olympic flag|5|five\nThe first gymnast awarded a perfect 10 at the Olympics, in 1976|Nadia Comaneci|Comaneci\nThe city that hosted the 2016 Summer Games|Rio de Janeiro|Rio\n#sports|Diamond Lore\nThe number of outs in a full nine-inning game for one team's defense|27|twenty seven\nThe pitcher for whom the best-pitcher award is named|Cy Young|Young\nThis Braves slugger passed Babe Ruth's home run record in 1974|Hank Aaron|Aaron\nThe team that broke an 86-year title drought in 2004|Boston Red Sox|Red Sox\nHe broke baseball's modern color line in 1947|Jackie Robinson|Robinson\n#sports|Court and Course\nThe surface at Wimbledon|Grass\nThe woman who beat Bobby Riggs in the \"Battle of the Sexes\"|Billie Jean King|King\nIn golf, three under par on one hole|Albatross|Double eagle\nThe city where the Masters is played|Augusta\nIn tennis, winning all four majors and Olympic gold in one year is called this|Golden Slam\n#food|Behind the Bar\nThe whiskey traditionally used in a Sazerac|Rye|Rye whiskey\nThe sparkling wine used in a classic Bellini|Prosecco\nThe Italian bitter liqueur in a Negroni|Campari\nThe herbal French liqueur made by Carthusian monks|Chartreuse|Green Chartreuse\nThe type of liqueur that joins cognac and lemon in a classic Sidecar|Triple sec|Cointreau;Orange liqueur;Curacao\n#food|Chef's Table\nThe French phrase for having ingredients prepped and in place|Mise en place\nThe five French mother sauces include béchamel, velouté, espagnole, tomato and this|Hollandaise\nThe reaction that browns seared meat|Maillard reaction|Maillard\nTo cook food sealed in a bag in a precise water bath|Sous vide\nThe Japanese stock made from kombu and bonito flakes|Dashi\n#food|World Plates\nThe Ethiopian spongy flatbread made from teff|Injera\nThe Spanish cold soup of tomato and pepper|Gazpacho\nThe Korean fermented cabbage staple|Kimchi\nThe Georgian bread boat filled with cheese|Khachapuri|Adjaruli khachapuri\nThe Peruvian dish of raw fish cured in citrus|Ceviche|Cebiche\n#pop|Video Game Lore\nThis 1980 arcade game was designed by Toru Iwatani|Pac-Man|Pacman\nThe name of the hero in The Legend of Zelda|Link\nThe AI companion to Master Chief|Cortana\nThe princess Mario usually rescues|Peach|Princess Peach;Toadstool\nThe city where Grand Theft Auto VI is set, a take on Miami|Vice City\n#pop|Internet Age\nThe video site's short-lived six-second rival app|Vine\nThe first name of the Shiba Inu dog behind the \"Doge\" meme|Kabosu\nThe company that bought YouTube in 2006|Google\nThe inventor of the World Wide Web|Tim Berners-Lee|Berners-Lee\nThe person who sent the first tweet|Jack Dorsey|Dorsey\n#pop|Board Room\nThe board game where you trade sheep, wheat and ore|Catan|Settlers of Catan\nThe colored pieces in Trivial Pursuit are often called these|Wedges|Pie pieces;Pies\nThe number of points on the letter Q in English Scrabble|10|ten\nThe chess piece that moves in an L shape|Knight\nThe hidden-role party game in which players are villagers and this beast|Werewolf|Werewolves\n#books|Opening Lines\nA novel beginning \"It was the best of times, it was the worst of times\"|A Tale of Two Cities|Tale of Two Cities\n\"Call me Ishmael\" opens this novel|Moby-Dick|Moby Dick\nThe author who opened a novel with all happy families being alike|Tolstoy|Leo Tolstoy\nThe clocks strike thirteen in the first sentence of this novel|1984|Nineteen Eighty-Four\nIts narrator dreamt she went to Manderley again|Rebecca\n#books|Literary Figures\nThe family name of the sisters in \"Little Women\"|March\nThe lawyer father in \"To Kill a Mockingbird\"|Atticus Finch|Atticus\nThe young man in Oscar Wilde's novel whose portrait ages for him|Dorian Gray|Dorian\nThe captain in \"Twenty Thousand Leagues Under the Seas\"|Nemo|Captain Nemo\nThe governess who marries Mr. Rochester|Jane Eyre|Jane\n#books|Modern Shelves\nMargaret Atwood's novel set in the Republic of Gilead|The Handmaid's Tale|Handmaids Tale\nOctavia Butler's novel in which Dana is pulled back to a slaveholding plantation|Kindred\nThe author of \"The Kite Runner\"|Khaled Hosseini|Hosseini\nThe author of \"Never Let Me Go\"|Kazuo Ishiguro|Ishiguro\nThe author of \"The Road\" and \"Blood Meridian\"|Cormac McCarthy|McCarthy\n#books|Word Origins\nThis word for a forced refusal to deal with someone comes from an Irish land agent|Boycott\nThe month named for the Roman god with two faces|January\nThe meal named for breaking a night without food|Breakfast\nThe sandwich is named for an English holder of this title|Earl|Earl of Sandwich\nThis word for a long journey comes from Homer's hero|Odyssey\n#final|Geography\nThe only continent with no native ant species|Antarctica\n#final|History\nThis ancient wonder is the only one of the seven still largely standing|Great Pyramid of Giza|Great Pyramid;Pyramids of Giza;Pyramid of Khufu\n#final|Science\nThe planet whose day is longer than its year|Venus\n#final|Literature\nUnder the name Richard Bachman, this author published \"Thinner\"|Stephen King|King\n#final|Film\nThis director appears briefly in most of his own films, including as a man missing a bus in \"North by Northwest\"|Alfred Hitchcock|Hitchcock\n#final|Music\nBorn Farrokh Bulsara on Zanzibar, he fronted a British band|Freddie Mercury|Mercury\n#final|Sports\nThis sport's Davis Cup is contested by national teams|Tennis\n#final|US States\nThe only state whose name is one syllable|Maine\n#final|Art\nVincent van Gogh painted \"The Starry Night\" while staying at an asylum in this country|France\n#final|Food\nBy weight, one of the world's costliest spices comes from the Crocus sativus flower|Saffron\n";
+const CATS=[], FINALS=[];
+(()=>{let c;for(const l of RAW.split('\n')){if(!l)continue;
+  if(l[0]==='#'){const [topic,name]=l.slice(1).split('|');c={topic,name,clues:[]};if(topic!=='final')CATS.push(c)}
+  else{const [q,a,alt]=l.split('|'),x={q,a,alt:alt?alt.split(';'):[]};if(c.topic==='final')FINALS.push({...x,cat:c.name});else c.clues.push(x)}}})();
+const TOPICS={film:'Film',tv:'TV & Reality',music:'Music',science:'Science',history:'History',geo:'Geography',sports:'Sports',food:'Food & Drink',pop:'Pop Culture',books:'Books & Words'};
 
-const BROKERS = window.TRIVIA_BROKERS || ['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081'];
-const ROOT='showdown-v1/';
-const BASE={e:100,m:200,h:300}, DNAME={e:'Easy',m:'Medium',h:'Hard'};
+const BROKERS=window.TRIVIA_BROKERS||['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081'];
+const ROOT='showdown-v2/';
 const app=document.getElementById('app');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const store={get(k,s=localStorage){try{return JSON.parse(s.getItem(k))}catch{return null}},set(k,v,s=localStorage){try{s.setItem(k,JSON.stringify(v))}catch{}}};
 const rid=()=>Math.random().toString(36).slice(2,10);
-let lastHTML='';
-function paint(html){if(html!==lastHTML){app.innerHTML=html;lastHTML=html}}
-function on(sel,fn){app.querySelectorAll(sel).forEach(el=>el.onclick=()=>fn(el))}
+const money=n=>(n<0?'-$':'$')+Math.abs(n).toLocaleString('en-US');
 
+/* ---------- answer checking ---------- */
+const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/&/g,' and ')
+  .replace(/^\s*(what|who|where)\s+(is|are|was|were)\s+/,'').replace(/['’.]/g,'').replace(/[^a-z0-9]+/g,' ').trim().replace(/^(the|a|an) /,'').replace(/ /g,'');
+function dist(a,b){let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const r=[i];for(let j=1;j<=b.length;j++)r[j]=Math.min(p[j]+1,r[j-1]+1,p[j-1]+(a[i-1]!==b[j-1]));p=r}return p[b.length]}
+function matches(input,clue){const g=norm(input);if(!g)return false;
+  return [clue.a,...clue.alt].some(x=>{const t=norm(x);if(g===t)return true;if(/\d/.test(t)||t.length<5)return false;return dist(g,t)<=(t.length>=10?2:1)})}
+
+/* ---------- connection ---------- */
 function connect(i){return new Promise((res,rej)=>{
   const c=mqtt.connect(BROKERS[i],{clientId:'sd_'+rid(),connectTimeout:6000,reconnectPeriod:1500,keepalive:20});
   const t=setTimeout(()=>{c.end(true);rej(new Error('timeout'))},7000);
-  c.once('connect',()=>{clearTimeout(t);res(c)});
-  c.on('error',()=>{});
+  c.once('connect',()=>{clearTimeout(t);res(c)});c.on('error',()=>{});
 })}
 
-/* ---------- home ---------- */
+/* ---------- painting ---------- */
+let lastHTML='';
+const drafts={};
+function paint(html){if(html===lastHTML)return;
+  const f=document.activeElement&&document.activeElement.dataset.draft;
+  app.innerHTML=html;lastHTML=html;
+  app.querySelectorAll('[data-draft]').forEach(el=>{el.value=drafts[el.dataset.draft]||'';el.oninput=()=>drafts[el.dataset.draft]=el.value;if(el.dataset.draft===f)el.focus()})}
+function on(sel,fn){app.querySelectorAll(sel).forEach(el=>el.onclick=()=>fn(el))}
+const fill=(sel,t)=>{const el=app.querySelector(sel);if(el&&el.textContent!==t)el.textContent=t};
+
+/* ---------- state for this device ---------- */
+let H=null;          // full game, only on the device that runs it
+let S=null,got=0;    // public state everyone sees
+let MQ=null,CODE='',ME=null,HOST=false,SEND=null,sent=null,ticker=null;
+
 function home(msg){
-  const code=new URLSearchParams(location.search).get('g')||'';
+  const code=(new URLSearchParams(location.search).get('g')||'').toUpperCase();
   lastHTML='';
-  paint(`<div class="center"><h1>Trivia <span class="gold">Showdown</span></h1><p class="mute">Everyone plays at once, right in the browser.</p></div>
-  ${msg?`<div class="card warn">${esc(msg)}</div>`:''}
-  <div class="card"><h2>Join a game</h2>
-   <input id="code" placeholder="Game code" maxlength="5" autocapitalize="characters" autocomplete="off" value="${esc(code.toUpperCase())}">
-   <input id="name" placeholder="Your name or team name" maxlength="18" value="${esc(store.get('sd-name')||'')}">
-   <button class="go" id="join">Join</button></div>
-  <div class="card"><h2>Host a game</h2><p class="mute">Start a room, send the link, and play from your phone.</p><button class="go" id="host">Start a game</button></div>`);
+  paint(`<div class="center"><h1>Trivia <span class="gold">Showdown</span></h1><p class="mute">Pick a clue. Type your answer. No speed points.</p></div>
+  ${msg?`<div class="card">${esc(msg)}</div>`:''}
+  <div class="card"><h2>Join a game</h2><input id="code" data-draft="code" placeholder="Game code" maxlength="5" autocapitalize="characters" autocomplete="off">
+   <input id="name" data-draft="name" placeholder="Your name or team name" maxlength="18"><button class="go" id="join">Join</button></div>
+  <div class="card"><h2>Host a game</h2><p class="mute">Start a room and send your friends the link.</p><button class="go" id="host">Start a game</button></div>`);
+  const c=app.querySelector('#code'),n=app.querySelector('#name');
+  c.value=drafts.code=code;n.value=drafts.name=store.get('sd-name')||'';
   on('#host',setup);
-  on('#join',()=>{const c=app.querySelector('#code').value.trim().toUpperCase(),n=app.querySelector('#name').value.trim();
-    if(!/^[0-2][A-Z]{4}$/.test(c))return alert('Game codes are a number and four letters. Check the host screen.');
-    if(!n)return alert('Add a name first.');
-    store.set('sd-name',n);player(c,n)});
+  on('#join',()=>{const cc=c.value.trim().toUpperCase(),nn=n.value.trim();
+    if(!/^[0-2][A-Z]{4}$/.test(cc))return alert('Game codes are a number and four letters. Check with the host.');
+    if(!nn)return alert('Add a name first.');
+    store.set('sd-name',nn);join(cc,nn)});
 }
 
-/* ---------- host setup ---------- */
-const cfg=Object.assign({packs:PACKS.map(p=>p.id),diff:'x',count:15,secs:20,final:true,auto:true,self:true},store.get('sd-cfg')||{});
+const cfg=Object.assign({topics:Object.keys(TOPICS),rounds:1,secs:60,final:true,self:true},store.get('sd2-cfg')||{});
 function setup(){
   lastHTML='';
-  const chip=(k,v,label)=>`<button data-k="${k}" data-v="${v}" aria-pressed="${k==='packs'?cfg.packs.includes(v):String(cfg[k])===String(v)}">${label}</button>`;
-  const total=PACKS.reduce((n,p)=>n+p.e.length+p.m.length+p.h.length,0);
-  paint(`<h1>Set up the game</h1><p class="mute">${total} questions in ${PACKS.length} packs.</p>
-  <div class="card"><b>How are you playing?</b><div class="chips">${chip('self',true,'On phones, and I play too')}${chip('self',false,'Show the game on a TV')}</div>
-   ${cfg.self?`<input id="hname" placeholder="Your name or team name" maxlength="18" value="${esc(store.get('sd-name')||'')}">`:''}</div>
-  <div class="card"><b>Packs</b><div class="chips">${PACKS.map(p=>chip('packs',p.id,p.icon+' '+p.name)).join('')}</div>
-   <div class="chips"><button id="all">All</button><button id="none">Clear</button></div></div>
-  <div class="card"><b>Difficulty</b><div class="chips">${chip('diff','x','Ramp up (easy to hard)')}${chip('diff','e','Easy')}${chip('diff','m','Medium')}${chip('diff','h','Hard')}</div></div>
-  <div class="card"><b>Questions</b><div class="chips">${[10,15,20,30,50].map(v=>chip('count',v,v)).join('')}</div></div>
-  <div class="card"><b>Seconds per question</b><div class="chips">${[15,20,30].map(v=>chip('secs',v,v)).join('')}</div></div>
-  <div class="card"><b>Final wager round</b><div class="chips">${chip('final',true,'On')}${chip('final',false,'Off')}</div>
-   <b style="display:block;margin-top:12px">Move on automatically</b><div class="chips">${chip('auto',true,'On')}${chip('auto',false,'I will press Next')}</div></div>
+  const chip=(k,v,label)=>`<button data-k="${k}" data-v="${v}" aria-pressed="${k==='topics'?cfg.topics.includes(v):String(cfg[k])===String(v)}">${label}</button>`;
+  paint(`<h1>Set up the game</h1><p class="mute">${CATS.length} categories, ${CATS.length*5} clues.</p>
+  <div class="card"><b>How are you playing?</b><div class="chips">${chip('self',true,'On phones, and I play too')}${chip('self',false,'Show the board on a TV')}</div>
+   ${cfg.self?'<input id="hname" data-draft="hname" placeholder="Your name or team name" maxlength="18">':''}</div>
+  <div class="card"><b>Topics</b><div class="chips">${Object.entries(TOPICS).map(([k,v])=>chip('topics',k,v)).join('')}</div></div>
+  <div class="card"><b>Boards</b><div class="chips">${chip('rounds',1,'One (25 clues)')}${chip('rounds',2,'Two, second is double')}</div>
+   <b style="display:block;margin-top:12px">Seconds to answer</b><div class="chips">${[30,60,90].map(v=>chip('secs',v,v)).join('')}</div>
+   <b style="display:block;margin-top:12px">Final clue with wagers</b><div class="chips">${chip('final',true,'On')}${chip('final',false,'Off')}</div></div>
   <div class="card"><b>How to win</b>${rules()}</div>
-  <button class="go" id="start" ${cfg.packs.length?'':'disabled'}>Open the lobby</button>`);
+  <button class="go" id="start" ${cfg.topics.length?'':'disabled'}>Open the lobby</button>`);
+  const n=app.querySelector('#hname');
+  if(n){n.value=drafts.hname=drafts.hname??(store.get('sd-name')||'')}
   on('[data-k]',el=>{const {k,v}=el.dataset;
-    if(k==='packs')cfg.packs=cfg.packs.includes(v)?cfg.packs.filter(x=>x!==v):[...cfg.packs,v];
-    else cfg[k]=v==='true'?true:v==='false'?false:isNaN(v)?v:+v;
-    const y=scrollY;store.set('sd-cfg',cfg);setup();scrollTo(0,y)});
-  on('#all',()=>{cfg.packs=PACKS.map(p=>p.id);setup()});
-  on('#none',()=>{cfg.packs=[];setup()});
-  const nm=app.querySelector('#hname');if(nm)nm.oninput=()=>store.set('sd-name',nm.value.trim());
-  on('#start',()=>{if(cfg.self&&!store.get('sd-name'))return alert('Add your name first.');host()});
+    if(k==='topics')cfg.topics=cfg.topics.includes(v)?cfg.topics.filter(x=>x!==v):[...cfg.topics,v];
+    else cfg[k]=v==='true'?true:v==='false'?false:+v;
+    const y=scrollY;store.set('sd2-cfg',cfg);setup();scrollTo(0,y)});
+  on('#start',()=>{if(cfg.self){const v=(drafts.hname||'').trim();if(!v)return alert('Add your name first.');store.set('sd-name',v)}host()});
 }
 function rules(){return `<ul>
- <li>Right answers score 100 (easy), 200 (medium) or 300 (hard).</li>
- <li>Answer faster for up to 50% more.</li>
- <li>A streak adds 10% per right answer in a row, up to 50%.</li>
- <li>Wrong answers never cost points until the final wager.</li>
- <li>Final wager: bet up to half your score on one last question.</li>
- <li>Ties go to most correct, then fastest.</li></ul>`}
+ <li>Players take turns picking a clue. Everyone answers it.</li>
+ <li>Right wins the clue's value. Wrong loses it. Passing costs nothing.</li>
+ <li>Speed never matters. The timer only keeps things moving.</li>
+ <li>Each board hides a Double Down that only the picker answers, for a wager.</li>
+ <li>Small typos are fine. The host can overrule any call.</li>
+ <li>Highest total wins. Ties go to most right answers.</li></ul>`}
 
-/* ---------- question picking ---------- */
-function buildDeck(n){
-  const used=new Set(store.get('sd-used')||[]);
-  const pools={};
-  for(const d of 'emh'){const by=shuffle(PACKS.filter(p=>cfg.packs.includes(p.id))).map(p=>shuffle(p[d].map(q=>({...q,d,pack:p.icon+' '+p.name}))).sort((a,b)=>used.has(a.q)-used.has(b.q)));
-    const out=[];for(let i=0;out.length<by.reduce((s,a)=>s+a.length,0);i++)for(const a of by)if(a[i])out.push(a[i]);
-    pools[d]=out.sort((a,b)=>used.has(a.q)-used.has(b.q))}
-  let want;
-  if(cfg.diff==='x'){const e=Math.round(n*.35),h=Math.round(n*.25);want=[...Array(e).fill('e'),...Array(n-e-h).fill('m'),...Array(h).fill('h')]}
-  else want=Array(n).fill(cfg.diff);
-  const deck=[];
-  for(const d of want){const q=pools[d].shift()||pools.m.shift()||pools.h.shift()||pools.e.shift();if(q)deck.push(q)}
-  store.set('sd-used',[...used,...deck.map(q=>q.q)].slice(-Math.floor(PACKS.length*48*.75)));
-  return deck.map(q=>{const opts=shuffle([q.a,...q.w]);return{q:q.q,d:q.d,pack:q.pack,opts,ans:opts.indexOf(q.a)}});
+/* ================= the device running the game ================= */
+function buildBoard(round){
+  const used=store.get('sd2-used')||[];
+  const age=c=>used.indexOf(c.name);  // -1 = never played
+  const pool=CATS.filter(c=>H.cfg.topics.includes(c.topic)&&!H.played.includes(c.name));
+  const by={};shuffle(pool.slice()).sort((a,b)=>age(a)-age(b)).forEach(c=>(by[c.topic]=by[c.topic]||[]).push(c));
+  const lists=shuffle(Object.values(by)).sort((a,b)=>age(a[0])-age(b[0])),pick=[];
+  for(let i=0;pick.length<5&&lists.some(l=>l[i]);i++)for(const l of lists)if(l[i]&&pick.length<5)pick.push(l[i]);
+  pick.forEach(c=>H.played.push(c.name));
+  store.set('sd2-used',[...used.filter(n=>!pick.some(c=>c.name===n)),...pick.map(c=>c.name)]);
+  H.round=round;
+  H.cats=pick.map(c=>({name:c.name,clues:c.clues,used:[0,0,0,0,0]}));
+  H.dd=Math.floor(Math.random()*H.cats.length)+':'+(2+Math.floor(Math.random()*3));
 }
-
-/* ---------- host game ---------- */
-let H=null,hc=null,htimer=null;
 async function host(resume){
   lastHTML='';paint('<div class="card">Opening the lobby…</div>');
-  let code=resume&&resume.code,i=code?+code[0]:0;
-  for(;i<BROKERS.length;i++){try{hc=await connect(i);break}catch{if(resume){return home('Could not reconnect. Check the internet and try again.')}}}
-  if(!hc)return home('Could not reach the game relay. Check the internet connection and try again.');
+  let code=resume&&resume.code,i=code?+code[0]:0,c=null;
+  for(;i<BROKERS.length;i++){try{c=await connect(i);break}catch{if(resume)break}}
+  if(!c)return home('Could not reach the game relay. Check the internet connection and try again.');
   if(!code){const L='ABCDEFGHJKLMNPQRSTUVWXYZ';code=i+Array.from({length:4},()=>L[Math.random()*L.length|0]).join('')}
-  H=resume||{code,phase:'lobby',players:{},deck:[],qi:0,end:0,dur:0,cfg:{...cfg}};
-  H.self=H.cfg.self;if(H.self)H.cfg.auto=true;onLocal=null;
-  hc.on('message',(t,m)=>{let x;try{x=JSON.parse(m)}catch{return}hostMsg(x)});
-  const sub=()=>hc.subscribe(ROOT+H.code+'/p');sub();hc.on('connect',sub);
-  let beat=0;
-  clearInterval(htimer);htimer=setInterval(()=>{
-    const now=Date.now();
-    if(H.phase==='q'&&(now>=H.end||allIn('pick')))reveal();
-    else if(H.phase==='wager'&&(now>=H.end||allIn('bet')))ask();
-    else if(H.phase==='reveal'&&H.cfg.auto&&now>=H.end)next();
-    if(++beat%8===0)publish();
-    hostView()},250);
-  addEventListener('keydown',e=>{if(e.code==='Space'&&e.target.tagName!=='BUTTON'){e.preventDefault();advance()}});
-  if(H.self)player(H.code,store.get('sd-name')||'Host',true);else{publish();hostView()}
+  MQ=c;CODE=code;HOST=true;
+  H=resume||{code,cfg:{...cfg},phase:'lobby',players:{},order:[],turn:0,round:1,cats:[],played:[],cur:null,end:0,dur:0,kicked:[]};
+  MQ.on('message',(t,m)=>{let x;try{x=JSON.parse(m)}catch{return}hostMsg(x)});
+  const sub=()=>MQ.subscribe(ROOT+CODE+'/p');sub();MQ.on('connect',sub);
+  SEND=null;ME=null;
+  if(H.cfg.self){ME=store.get('sd-id',sessionStorage)||rid();store.set('sd-id',ME,sessionStorage);
+    SEND=o=>hostMsg({...o,id:ME});SEND({t:'join',name:store.get('sd-name')||'Host'})}
+  let beat=0;clearInterval(ticker);
+  ticker=setInterval(()=>{
+    if(H.cfg.self&&H.players[ME])H.players[ME].seen=Date.now();
+    if(['clue','final','ddwager','finalwager'].includes(H.phase)&&Date.now()>=H.end)timeUp();
+    if(++beat%8===0)publish();else render()},250);
+  publish();
 }
-let onLocal=null,ptimer=null;
-const list=()=>Object.values(H.players);
-const online=p=>Date.now()-p.seen<10000;
-const allIn=k=>{const a=list().filter(online);return a.length>0&&a.every(p=>p[k]!=null)};
-function ranked(){return list().sort((a,b)=>b.score-a.score||b.right-a.right||a.time-b.time)}
+const seats=()=>H.order.map(id=>H.players[id]).filter(Boolean);
+const online=p=>Date.now()-p.seen<12000;
+const picker=()=>{const s=seats();return s.length?s[H.turn%s.length]:null};
+function ranked(){return seats().sort((a,b)=>b.score-a.score||b.right-a.right)}
 function hostMsg(x){
   if(typeof x.id!=='string'||!/^[a-z0-9]{4,12}$/.test(x.id))return;
-  let p=H.players[x.id];
+  let p=Object.hasOwn(H.players,x.id)?H.players[x.id]:null;
   if(x.t==='join'){
-    if(!p){if(list().length>=150||H.kicked?.includes(x.id))return;
+    if(!p){if(H.order.length>=60||H.kicked.includes(x.id))return;
       let base=String(x.name||'Player').slice(0,18).trim()||'Player',name=base,n=2;
-      while(list().some(o=>o.name===name))name=base+' '+n++;
-      p=H.players[x.id]={id:x.id,name,score:0,right:0,time:0,streak:0,pick:null,bet:null,el:0,gain:0,seen:Date.now()};
-      publish()}
+      while(seats().some(o=>o.name===name))name=base+' '+n++;
+      p=H.players[x.id]={id:x.id,name,score:0,right:0,ans:null,bet:null,delta:0,ok:false,seen:Date.now()};
+      H.order.push(x.id);publish()}
     p.seen=Date.now();return}
   if(!p)return;p.seen=Date.now();
-  if(x.t==='ans'&&H.phase==='q'&&x.q===H.qi&&p.pick==null&&[0,1,2,3].includes(x.c)){
-    const seen=H.dur-(H.end-Date.now()),mine=+x.el;
-    p.pick=x.c;
-    // trust the phone's own stopwatch, within 1.5s, so slow wifi isn't punished
-    p.el=Math.min(H.dur,Math.max(0,seen-1500,Number.isFinite(mine)?Math.min(mine,seen):seen));publish()}
-  if(x.t==='bet'&&H.phase==='wager'&&[0,25,50].includes(x.pct)){p.bet=x.pct;publish()}
+  const cur=H.cur;
+  if(x.t==='pick'&&H.phase==='board'&&picker()===p)openClue(+x.c,+x.r);
+  if(x.t==='ans'&&cur&&x.n===cur.n&&(H.phase==='clue'||H.phase==='final')&&p.ans===null&&answering(p)){p.ans=String(x.a||'').slice(0,60);publish();if(allIn())reveal()}
+  if(x.t==='bet'&&cur&&x.n===cur.n&&p.bet===null&&((H.phase==='ddwager'&&cur.who===p.id)||H.phase==='finalwager')){
+    const v=Math.round(+x.v);if(!Number.isFinite(v))return;
+    p.bet=Math.max(H.phase==='ddwager'?100:0,Math.min(v,maxBet(p)));publish();
+    if(H.phase==='ddwager')startClue();else if(seats().filter(online).every(o=>o.bet!==null))startFinal()}
 }
-const isFinal=()=>H.cfg.final&&H.qi===H.deck.length-1;
-function start(){H.deck=buildDeck(H.cfg.count);H.qi=0;list().forEach(p=>Object.assign(p,{score:0,right:0,time:0,streak:0}));toQuestion()}
-function toQuestion(){list().forEach(p=>Object.assign(p,{pick:null,bet:null,gain:0,el:0}));
-  if(isFinal()){H.phase='wager';H.dur=20000;H.end=Date.now()+H.dur;publish()}else ask()}
-function ask(){H.phase='q';H.dur=H.cfg.secs*1000;H.end=Date.now()+H.dur;list().forEach(p=>p.pick=null);publish();beep(520,.12)}
-function stake(p){return Math.round(Math.max(p.score,400)*(p.bet||0)/100)}
+const answering=p=>!H.cur.dd||H.cur.who===p.id;
+const allIn=()=>{const a=seats().filter(p=>online(p)&&answering(p));return a.length>0&&a.every(p=>p.ans!==null)};
+const maxBet=p=>Math.max(p.score,H.cur&&H.cur.final?1000:1000*H.round);
+function reset(){seats().forEach(p=>Object.assign(p,{ans:null,bet:null,delta:0,ok:false}))}
+function timer(sec){H.dur=sec*1000;H.end=Date.now()+H.dur}
+function openClue(c,r){
+  const cat=H.cats[c];if(!cat||!Number.isInteger(r)||r<0||r>4||cat.used[r])return;
+  reset();cat.used[r]=1;
+  const clue=cat.clues[r],dd=H.dd===c+':'+r,p=picker();
+  H.cur={n:rid(),cat:cat.name,value:(r+1)*200*H.round,q:clue.q,a:clue.a,alt:clue.alt,dd,who:dd?p.id:null,final:false};
+  if(dd){H.phase='ddwager';timer(60);publish()}else startClue();
+}
+function startClue(){H.phase='clue';timer(H.cfg.secs);publish()}
+function startFinal(){H.phase='final';timer(Math.max(60,H.cfg.secs));publish()}
+function timeUp(){
+  if(H.phase==='ddwager'){const p=H.players[H.cur.who];if(p&&p.bet===null)p.bet=Math.min(H.cur.value,maxBet(p));startClue()}
+  else if(H.phase==='finalwager'){seats().forEach(p=>{if(p.bet===null)p.bet=0});startFinal()}
+  else reveal();
+}
+function worth(p){const c=H.cur;if(!answering(p))return 0;
+  const v=c.dd||c.final?p.bet||0:c.value;
+  if(p.ok)return v;
+  return c.dd||c.final||(p.ans&&p.ans.trim())?-v:0}
+function judge(p,ok){p.score-=p.delta;if(p.ok)p.right--;p.ok=ok;if(ok)p.right++;p.delta=worth(p);p.score+=p.delta}
 function reveal(){
-  const q=H.deck[H.qi];
-  for(const p of list()){
-    const ok=p.pick===q.ans;let g=0;
-    if(isFinal()){const s=stake(p);g=ok?BASE[q.d]+s:-Math.min(s,p.score)}
-    else if(ok){const speed=.5*(1-p.el/H.dur),run=Math.min(.5,.1*p.streak);g=Math.round(BASE[q.d]*(1+speed+run))}
-    if(ok){p.right++;p.streak++;p.time+=p.el}else p.streak=0;
-    p.gain=g;p.score+=g}
-  H.phase='reveal';H.dur=8000;H.end=Date.now()+H.dur;publish();beep(780,.25)}
-function next(){if(H.qi>=H.deck.length-1){H.phase='end';publish();beep(660,.15);setTimeout(()=>beep(990,.4),180)}else{H.qi++;toQuestion()}}
-let lastTap=0;
-function advance(){if(!H||Date.now()-lastTap<600)return;lastTap=Date.now();if(H.phase==='lobby'){if(list().length)start()}else if(H.phase==='wager')ask();else if(H.phase==='q')reveal();else if(H.phase==='reveal')next();hostView()}
+  if(H.phase!=='clue'&&H.phase!=='final')return;
+  H.phase='reveal';
+  for(const p of seats()){p.delta=0;p.ok=false;judge(p,answering(p)&&matches(p.ans||'',H.cur))}
+  publish();
+}
+function proceed(){
+  if(H.phase!=='reveal')return;
+  if(H.cur.final){H.phase='end';return publish()}
+  H.turn++;
+  if(H.cats.some(c=>c.used.includes(0))){H.phase='board';H.cur=null;return publish()}
+  if(H.round<H.cfg.rounds){buildBoard(2);
+    // the player in last place picks first on the second board
+    if(H.cats.length){H.turn=seats().indexOf(ranked().at(-1));H.phase='board';H.cur=null;return publish()}}
+  finish();
+}
+function finish(){
+  if(!H.cfg.final){H.phase='end';return publish()}
+  let used=store.get('sd2-finals')||[];
+  let pool=FINALS.filter(f=>!used.includes(f.q));if(!pool.length){pool=FINALS;used=[]}
+  const f=pool[Math.random()*pool.length|0];store.set('sd2-finals',[...used,f.q]);
+  reset();H.cur={n:rid(),cat:f.cat,value:0,q:f.q,a:f.a,alt:f.alt,dd:false,who:null,final:true};
+  H.phase='finalwager';timer(60);publish();
+}
+function startGame(){seats().forEach(p=>Object.assign(p,{score:0,right:0}));H.turn=0;H.played=[];H.cur=null;buildBoard(1);H.phase='board';publish()}
 function publish(){
-  store.set('sd-host',H,sessionStorage);
-  const q=H.deck[H.qi],show=H.phase==='q'||H.phase==='reveal';
-  const out=JSON.stringify({phase:H.phase,i:H.qi,n:H.deck.length,left:Math.max(0,H.end-Date.now()),dur:H.dur,
-    final:H.deck.length?isFinal():false,
-    q:q&&H.phase!=='lobby'?{pack:q.pack,d:q.d,text:show?q.q:null,opts:show?q.opts:null,ans:H.phase==='reveal'?q.ans:null}:null,
-    players:ranked().map(p=>[p.id,p.name,p.score,p.gain,p.pick!=null||p.bet!=null&&H.phase==='wager'?1:0,H.phase==='reveal'?p.pick:null,p.streak])});
-  hc.publish(ROOT+H.code+'/s',out);if(onLocal)onLocal(out);
-}
-let actx;
-function beep(f,d){try{actx=actx||new AudioContext();const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=f;g.gain.value=.08;o.connect(g).connect(actx.destination);o.start();g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+d);o.stop(actx.currentTime+d)}catch{}}
-
-const board=(ps,meId,top,gains)=>ps.slice(0,top).map((p,i)=>`<div class="row ${p.id===meId?'me':''}"><span>${i+1}. ${esc(p.name)}${p.streak>2?' 🔥':''}</span><span>${gains&&p.gain?`<span class="mute">${p.gain>0?'+':''}${p.gain}</span> `:''}<b>${p.score}</b></span></div>`).join('');
-const qhead=(i,n,q,final)=>`<div class="meta"><span>${final?'Final question':`Question ${i+1} of ${n}`}</span><span>${esc(q.pack)} · ${DNAME[q.d]}</span></div>`;
-const optsHTML=(q,ans,pick,tag='div')=>`<div class="opts">${q.opts.map((o,k)=>`<${tag} data-c="${k}" class="opt o${k} ${ans!=null?(k===ans?'pick':'dim'):pick!=null?(k===pick?'pick':'dim'):''}"><b>${'ABCD'[k]}</b><span>${esc(o)}</span></${tag}>`).join('')}</div>`;
-
-function hostView(){
-  if(H.self)return;
-  const ps=ranked(),q=H.deck[H.qi],left=Math.max(0,H.end-Date.now()),sec=Math.ceil(left/1000);
-  const bar=`<div class="bar"><i data-bar></i></div>`;
-  const locked=ps.filter(p=>(H.phase==='wager'?p.bet:p.pick)!=null).length;
-  let h='';
-  if(H.phase==='lobby'){
-    const url=location.origin+location.pathname+'?g='+H.code,web=location.protocol.startsWith('http');
-    let svg='';if(web){const qr=qrcode(0,'M');qr.addData(url);qr.make();svg=qr.createSvgTag({cellSize:4,margin:0,scalable:true})}
-    h=`<div class="center"><h1>Join the game</h1></div><div class="card join">${web?`<div class="qr">${svg}</div>`:''}<div class="center"><div class="mute">Game code</div><div class="code">${H.code}</div>${web?`<div class="mute link">${esc(url)}</div>`:''}</div></div>
-    ${web?'':'<div class="card warn">This file is running from your computer, so phones cannot open it. Upload it to Netlify to get a join link and QR code.</div>'}
-    <div class="card"><b>${ps.length} in the lobby</b> <span class="mute">${ps.length?'Tap a name to remove it.':'Waiting for players.'}</span><div class="chips">${ps.map(p=>`<button data-kick="${p.id}">${esc(p.name)}</button>`).join('')}</div></div>
-    <button class="go" id="go" ${ps.length?'':'disabled'}>Start the game</button>`;
-  }else if(H.phase==='wager'){
-    h=`<div class="center"><h1>Final wager</h1><p>The last question is <b class="gold">${esc(q.pack)}, ${DNAME[q.d].toLowerCase()}</b>.</p><p class="mute">Bet on your phone: nothing, a quarter or half of your score.</p><div class="big">${sec}</div><p>${locked} of ${ps.length} bets in</p></div>${bar}<button class="go" id="go">Show the question</button>`;
-  }else if(H.phase==='q'){
-    h=`${qhead(H.qi,H.deck.length,q,isFinal())}<h2>${esc(q.q)}</h2>${optsHTML(q)}${bar}<div class="meta" style="margin-top:10px"><span>${sec}s</span><span>${locked} of ${ps.length} answered</span><span>Code ${H.code}</span></div><button class="go" id="go">End question</button>`;
-  }else if(H.phase==='reveal'){
-    h=`${qhead(H.qi,H.deck.length,q,isFinal())}<h2>${esc(q.q)}</h2>${optsHTML(q,q.ans)}<div class="card">${board(ps,null,8,true)}</div><button class="go" id="go">${H.qi>=H.deck.length-1?'Show the winner':'Next question'}</button>`;
-  }else{
-    const w=ps[0];
-    h=`<div class="center"><div class="big">🏆</div><h1 class="gold">${w?esc(w.name):''}</h1><p>wins with ${w?w.score:0} points</p></div><div class="card">${board(ps,null,150)}</div><button class="go" id="again">Play again with the same group</button><button class="go" id="new">Change the settings</button>`;
-  }
-  paint(h);
-  const b=app.querySelector('[data-bar]');if(b)b.style.width=(100*left/H.dur)+'%';
-  on('#go',advance);on('#again',start);
-  on('#new',()=>{clearInterval(htimer);H.phase='lobby';H.deck=[];settings()});
-  on('[data-kick]',el=>{(H.kicked=H.kicked||[]).push(el.dataset.kick);delete H.players[el.dataset.kick];publish()});
-}
-/* change settings without losing the room */
-function settings(){
-  lastHTML='';setup();
-  const wire=()=>{const s=app.querySelector('#start');s.textContent='Back to the lobby';
-    s.onclick=()=>{if(cfg.self&&!store.get('sd-name'))return alert('Add your name first.');H.cfg={...cfg};H.qi=0;const code=H.code,state=H;hc.end(true);hc=null;state.code=code;host(state)};
-    app.querySelectorAll('[data-k],#all,#none').forEach(el=>{const f=el.onclick;el.onclick=()=>{f();wire()}})};
-  wire();
+  store.set('sd2-host',H,sessionStorage);
+  const c=H.cur,open=H.phase==='clue'||H.phase==='final'||H.phase==='reveal';
+  const state={phase:H.phase,round:H.round,left:Math.max(0,H.end-Date.now()),dur:H.dur,
+    pick:H.phase==='board'&&picker()?picker().id:null,
+    cats:H.cats.map(k=>({name:k.name,used:k.used})),
+    cur:c&&{n:c.n,cat:c.cat,value:c.value,dd:c.dd,who:c.who,final:c.final,q:open?c.q:null,a:H.phase==='reveal'?c.a:null},
+    players:ranked().map(p=>({id:p.id,name:p.name,score:p.score,
+      in:p.ans!==null||(p.bet!==null&&H.phase==='finalwager'),
+      ...(H.phase==='reveal'?{ans:p.ans,ok:p.ok,delta:p.delta}:{})}))};
+  const out=JSON.stringify(state);
+  MQ.publish(ROOT+CODE+'/s',out);
+  S=JSON.parse(out);got=Date.now();render();
 }
 
-/* ---------- player ---------- */
-async function player(code,name,local){
+/* ================= joining as a guest ================= */
+async function join(code,name){
   lastHTML='';paint('<div class="card">Joining…</div>');
-  let c;if(!local)try{c=await connect(+code[0])}catch{return home('Could not reach the game. Check your connection and try again.')}
-  const id=store.get('sd-id',sessionStorage)||rid();store.set('sd-id',id,sessionStorage);
-  if(!local)store.set('sd-seat',{code,name},sessionStorage);
-  const send=o=>local?hostMsg({...o,id}):c.publish(ROOT+code+'/p',JSON.stringify({...o,id}));
-  const hello=()=>send({t:'join',name});
-  let S=null,at=0,my=null,myBet=null,qkey='',shownAt=0,heard=Date.now();
-  const receive=m=>{let x;try{x=JSON.parse(m)}catch{return}
-    S=x;at=heard=Date.now();
-    const k=x.i+':'+x.phase+':'+x.n;
-    if(k!==qkey){qkey=k;if(x.phase==='q'){my=null;shownAt=Date.now()-(x.dur-x.left)}if(x.phase==='wager')myBet=null;
-      if(x.phase==='reveal'&&navigator.vibrate)navigator.vibrate(80)}
-    view()};
-  if(!local){const sub=()=>c.subscribe(ROOT+code+'/s',hello);sub();c.on('connect',sub);c.on('message',(t,m)=>receive(m))}
-  let beat=0;clearInterval(ptimer);
-  ptimer=setInterval(()=>{if(++beat%12===0){hello();
-      // resend anything the host hasn't confirmed
-      const me=S&&S.players.find(p=>p[0]===id);
-      if(me&&!me[4]){if(S.phase==='q'&&my)send({t:'ans',q:S.i,c:my.c,el:my.el});if(S.phase==='wager'&&myBet!=null)send({t:'bet',pct:myBet})}}
-    view()},250);
-  try{navigator.wakeLock?.request('screen').catch(()=>{})}catch{}
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden){hello();try{navigator.wakeLock?.request('screen').catch(()=>{})}catch{}}});
+  let c;try{c=await connect(+code[0])}catch{return home('Could not reach the game. Check your connection and try again.')}
+  MQ=c;CODE=code;HOST=false;H=null;S=null;
+  ME=store.get('sd-id',sessionStorage)||rid();store.set('sd-id',ME,sessionStorage);
+  store.set('sd2-seat',{code,name},sessionStorage);
+  SEND=o=>MQ.publish(ROOT+CODE+'/p',JSON.stringify({...o,id:ME}));
+  const hello=()=>SEND({t:'join',name});
+  const sub=()=>MQ.subscribe(ROOT+CODE+'/s',hello);sub();MQ.on('connect',sub);
+  MQ.on('message',(t,m)=>{let x;try{x=JSON.parse(m)}catch{return}S=x;got=Date.now();render()});
+  let beat=0;clearInterval(ticker);
+  ticker=setInterval(()=>{if(++beat%12===0){hello();
+      // resend anything the host has not confirmed
+      const me=S&&S.players.find(p=>p.id===ME);
+      if(me&&!me.in&&sent&&S.cur&&sent.n===S.cur.n&&((sent.t==='ans'&&(S.phase==='clue'||S.phase==='final'))||(sent.t==='bet'&&S.phase==='finalwager')))SEND(sent)}
+    render()},250);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)hello()});
+  render();
+}
+function leave(){if(HOST&&!confirm('You are running this game. Leaving ends it for everyone.'))return;
+  try{sessionStorage.removeItem('sd2-seat');sessionStorage.removeItem('sd2-host')}catch{}location.href=location.pathname}
 
-  function view(){
-    if(!S){paint(`<div class="card center"><h2>Looking for game ${code}…</h2><p class="mute">Make sure the code matches the host screen.</p><button class="go" id="leave">Go back</button></div>`);on('#leave',leave);return}
-    const ps=S.players.map(a=>({id:a[0],name:a[1],score:a[2],gain:a[3],lock:a[4],pick:a[5],streak:a[6]}));
-    const rank=ps.findIndex(p=>p.id===id),me=ps[rank];
-    if(!me){paint(`<div class="card center"><h2>Waiting for the host to let you in…</h2><button class="go" id="leave">Go back</button></div>`);on('#leave',leave);return}
-    const left=Math.max(0,S.left-(Date.now()-at)),sec=Math.ceil(left/1000);
-    const lost=Date.now()-heard>6000?'<div class="card warn">Lost touch with the host. Trying again…</div>':'';
-    const top=`<div class="meta"><span>${esc(me.name)}</span><span>${me.score} pts · #${rank+1} of ${ps.length}</span></div>`;
-    let h='';
-    if(S.phase==='lobby'&&local){
-      const url=location.origin+location.pathname+'?g='+code;const qr=qrcode(0,'M');qr.addData(url);qr.make();
-      h=`<div class="card center"><div class="mute">Game code</div><div class="code">${code}</div><button class="go" id="share">Send the invite link</button>
-      <p class="mute" style="margin:12px 0">or have friends scan this</p><div class="qr" style="margin:auto">${qr.createSvgTag({cellSize:4,margin:0,scalable:true})}</div></div>
-      <div class="card"><b>${ps.length} in the lobby</b><div class="chips">${ps.map(p=>`<span class="card" style="margin:0;padding:6px 12px">${esc(p.name)}</span>`).join('')}</div></div>
-      <button class="go" id="go">Start the game</button><p class="center mute">Keep this page open. Your phone is running the game.</p>`}
-    else if(S.phase==='lobby')h=`<div class="card center"><h2>You're in, ${esc(me.name)}</h2><p class="mute">Waiting for the host to start. ${ps.length} joined so far.</p></div><div class="card">${rules()}</div>`;
-    else if(S.phase==='wager'){
-      const base=Math.max(me.score,400);
-      h=`<div class="center"><h2>Final wager</h2><p class="gold">${esc(S.q.pack)} · ${DNAME[S.q.d]}</p><p class="mute">Right wins your bet plus ${BASE[S.q.d]}. Wrong loses the bet. ${sec}s</p></div>
-      ${[0,25,50].map(v=>`<button class="go" data-bet="${v}" style="${myBet!=null&&myBet!==v?'opacity:.3':''}">${v?`Bet ${Math.round(base*v/100)}`:'Play it safe (bet 0)'}</button>`).join('')}`;
-    }else if(S.phase==='q'){
-      h=`${qhead(S.i,S.n,S.q,S.final)}<h2>${esc(S.q.text)}</h2>${optsHTML(S.q,null,my?my.c:null,'button')}<div class="bar"><i data-bar></i></div><p class="center mute">${my?'Locked in':sec+'s'}</p>`;
-    }else if(S.phase==='reveal'){
-      const ok=me.pick===S.q.ans;
-      h=`<div class="center"><div class="big">${ok?'✅':'❌'}</div><h2>${ok?'Correct':me.pick==null?'No answer':'Not this one'}</h2><p class="gold">${me.gain>0?'+':''}${me.gain} points${me.streak>1?` · ${me.streak} in a row`:''}</p><p class="mute">Answer: ${esc(S.q.opts[S.q.ans])}</p></div><div class="card">${board(ps,id,5)}</div>`;
-    }else h=`<div class="center"><div class="big">${rank===0?'🏆':rank<3?'🎉':'👏'}</div><h2>${rank===0?'You won':`You finished #${rank+1}`}</h2></div><div class="card">${board(ps,id,150)}</div>${local?'<button class="go" id="again">Play again with the same group</button><button class="go" id="new">Change the settings</button>':'<p class="center mute">Stay here if the host starts another round.</p>'}<button class="go" id="leave">Leave</button>`;
-    if(local&&S.phase==='reveal')h+='<button class="go" id="go">Next</button>';
-    paint(top+h+lost);
-    if(local){on('#go',advance);on('#again',start);on('#new',()=>{clearInterval(htimer);clearInterval(ptimer);onLocal=null;H.phase='lobby';H.deck=[];settings()});
-      on('#share',async el=>{const url=location.origin+location.pathname+'?g='+code;try{if(navigator.share)await navigator.share({title:'Trivia Showdown',url});else{await navigator.clipboard.writeText(url);el.textContent='Link copied'}}catch{}})}
-    const b=app.querySelector('[data-bar]');if(b)b.style.width=(100*left/S.dur)+'%';
-    on('[data-c]',el=>{if(my||S.phase!=='q')return;my={c:+el.dataset.c,el:Date.now()-shownAt};send({t:'ans',q:S.i,c:my.c,el:my.el});view()});
-    on('[data-bet]',el=>{myBet=+el.dataset.bet;send({t:'bet',pct:myBet});view()});
-    on('#leave',leave);
+/* ================= one screen for everyone ================= */
+const inviteURL=()=>location.origin+location.pathname+'?g='+CODE;
+const standings=()=>S.players.map((p,i)=>`<div class="row ${p.id===ME?'me':''}"><span>${i+1}. ${esc(p.name)}</span><b>${money(p.score)}</b></div>`).join('');
+function render(){
+  if(!S){paint(`<div class="card center"><h2>Looking for game ${esc(CODE)}…</h2><p class="mute">Make sure the code matches the host's.</p><button class="go" id="leave">Go back</button></div>`);on('#leave',leave);return}
+  const me=S.players.find(p=>p.id===ME),cur=S.cur;
+  if(!me&&!HOST){paint(`<div class="card center"><h2>Waiting for the host to let you in…</h2><button class="go" id="leave">Go back</button></div>`);on('#leave',leave);return}
+  const rank=S.players.indexOf(me),nameOf=id=>esc((S.players.find(p=>p.id===id)||{}).name||'');
+  const top=me?`<div class="meta"><span>${esc(me.name)}</span><span>${money(me.score)} · #${rank+1} of ${S.players.length}</span></div>`:`<div class="meta"><span>Game code ${CODE}</span><span>${S.players.length} player${S.players.length===1?'':'s'}</span></div>`;
+  const timerBar='<div class="bar"><i data-bar></i></div><p class="center mute" data-time></p>';
+  const head=cur?`<div class="meta" style="margin-top:8px"><span>${esc(cur.cat)}</span><span>${cur.final?'Final clue':(cur.dd?'Double Down':money(cur.value))}</span></div>`:'';
+  let h='';
+  if(S.phase==='lobby'){
+    if(HOST){const web=location.protocol.startsWith('http');let svg='';
+      if(web){const qr=qrcode(0,'M');qr.addData(inviteURL());qr.make();svg=qr.createSvgTag({cellSize:4,margin:0,scalable:true})}
+      h=`<div class="card center"><div class="mute">Game code</div><div class="code">${CODE}</div>
+        ${web?`<button class="go" id="share">Send the invite link</button><p class="mute" style="margin:10px 0">or have friends scan this</p><div class="qr">${svg}</div>`:'<p>This file is not online yet, so other phones cannot open it.</p>'}</div>
+        <div class="card"><b>${S.players.length} in the lobby</b> <span class="mute">${S.players.length?'Tap a name to remove it.':'Waiting for players.'}</span><div class="chips">${S.players.map(p=>`<button data-kick="${esc(p.id)}">${esc(p.name)}</button>`).join('')}</div></div>
+        <button class="go" id="begin" ${S.players.length?'':'disabled'}>Start the game</button><p class="center mute">Keep this page open. This device is running the game.</p>`;
+    }else h=`<div class="card center"><h2>You're in, ${esc(me.name)}</h2><p class="mute">Waiting for the host to start. ${S.players.length} joined so far.</p></div><div class="card">${rules()}</div>`;
+  }else if(S.phase==='board'){
+    const mine=S.pick===ME,can=mine||HOST;
+    h=`<h2 class="center" style="margin-top:8px">${mine?'Your pick':nameOf(S.pick)+' picks'}</h2>
+      ${HOST&&!mine?'<p class="center mute">As host you can tap for them if they are stuck.</p>':''}
+      <div class="board card">${S.cats.map((c,i)=>`<div class="cat"><b>${esc(c.name)}</b><div class="cells">${c.used.map((u,r)=>`<button data-cell="${i}:${r}" class="${u?'used':''}" ${can&&!u?'':'disabled'}>$${(r+1)*200*S.round}</button>`).join('')}</div></div>`).join('')}</div>
+      <div class="card">${standings()}</div>`;
+  }else if(S.phase==='ddwager'||S.phase==='finalwager'){
+    const fin=S.phase==='finalwager',may=me&&(fin?!me.in:cur.who===ME);
+    const max=me?Math.max(me.score,fin?1000:1000*S.round):0;
+    h=`${head}<div class="clue"><div class="big gold">${fin?'Final clue':'Double Down'}</div><p>${fin?`Category: <b>${esc(cur.cat)}</b>. Right adds your wager, wrong takes it away.`:`${cur.who===ME?'You found it.':nameOf(cur.who)+' found it.'} Only they answer this one.`}</p></div>
+      ${may?`<div class="card"><b>Your wager, up to ${money(max)}</b><input data-draft="bet${cur.n}" inputmode="numeric" placeholder="0"><button class="go" id="bet">Lock in the wager</button><button class="alt" id="allin">Wager ${money(max)}</button></div>`:`<p class="center mute" style="margin-top:12px">${fin&&me?'Wager locked in.':'Waiting on the wager.'}</p>`}
+      ${timerBar}${HOST?'<button class="alt" id="skip">Stop waiting</button>':''}`;
+  }else if(S.phase==='clue'||S.phase==='final'){
+    const may=me&&!me.in&&(!cur.dd||cur.who===ME);
+    h=`${head}<div class="clue"><h2>${esc(cur.q)}</h2></div>
+      ${may?`<input data-draft="a${cur.n}" placeholder="Type your answer" autocomplete="off" enterkeyhint="send" maxlength="60"><button class="go" id="submit">Lock it in</button><button class="alt" id="pass">${cur.dd||cur.final?'Give up':'Pass'}</button>`
+        :`<p class="center mute" style="margin-top:14px">${me&&me.in?'Locked in.':cur.dd?nameOf(cur.who)+' is answering.':'Waiting for answers.'}</p>`}
+      ${timerBar}<p class="center mute" data-count></p>${HOST?'<button class="alt" id="end">Stop waiting and show the answer</button>':''}`;
+  }else if(S.phase==='reveal'){
+    const shown=S.players.filter(p=>!cur.dd||p.id===cur.who);
+    const tag=p=>`${p.ok?'✓':'✗'} ${p.delta>0?'+':''}${money(p.delta)}`;
+    h=`${head}<div class="clue"><p class="mute">${esc(cur.q)}</p><div class="big gold">${esc(cur.a)}</div></div>
+      <div class="card">${shown.map(p=>`<div class="row ${p.id===ME?'me':''}"><span><b>${esc(p.name)}</b><br><span class="mute">${p.ans?esc(p.ans):'passed'}</span></span>
+        ${HOST?`<button class="mark ${p.ok?'ok':'no'}" data-judge="${esc(p.id)}">${tag(p)}</button>`:`<span class="mark ${p.ok?'ok':'no'}">${tag(p)}</span>`}</div>`).join('')}</div>
+      ${HOST?'<p class="mute center">Tap a ✓ or ✗ to overrule it.</p><button class="go" id="next">Continue</button>':'<p class="mute center" style="margin-top:10px">Waiting for the host to continue.</p>'}
+      <div class="card">${standings()}</div>`;
+  }else{
+    const w=S.players[0];
+    h=`<div class="center"><div class="big">🏆</div><h1 class="gold">${w?esc(w.name):''}</h1><p>${w&&w.id===ME?'You win':'wins'} with ${money(w?w.score:0)}</p></div><div class="card">${standings()}</div>
+      ${HOST?'<button class="go" id="again">Play again with the same group</button>':'<p class="center mute" style="margin-top:10px">Stay here if the host starts another round.</p>'}<button class="alt" id="leave">Leave</button>`;
   }
-  function leave(){if(local&&!confirm('You are running this game. Leaving ends it for everyone.'))return;try{sessionStorage.removeItem('sd-seat');if(local)sessionStorage.removeItem('sd-host')}catch{}location.href=location.pathname}
-  if(local){onLocal=receive;hello();publish()}
-  view();
+  paint(top+h+(!HOST&&Date.now()-got>7000?'<div class="card">Lost touch with the host. Trying again…</div>':''));
+  const left=Math.max(0,S.left-(Date.now()-got)),bar=app.querySelector('[data-bar]');
+  if(bar)bar.style.width=(100*left/S.dur)+'%';
+  fill('[data-time]',Math.ceil(left/1000)+'s');
+  if(S.phase==='clue'||S.phase==='final')fill('[data-count]',cur.dd?'':`${S.players.filter(p=>p.in).length} of ${S.players.length} locked in`);
+
+  const say=o=>{sent=o;SEND(o);render()};
+  const answer=a=>{const el=app.querySelector('[data-draft]');if(el)el.blur();say({t:'ans',n:cur.n,a})};
+  on('[data-cell]',el=>{const [c,r]=el.dataset.cell.split(':').map(Number);if(HOST){if(H.phase==='board')openClue(c,r)}else SEND({t:'pick',c,r})});
+  on('#submit',()=>{const v=(drafts['a'+cur.n]||'').trim();if(v)answer(v)});
+  on('#pass',()=>answer(''));
+  app.querySelectorAll('input[data-draft^="a"]').forEach(el=>el.onkeydown=e=>{if(e.key==='Enter'&&el.value.trim())answer(el.value.trim())});
+  on('#bet',()=>{const v=parseInt((drafts['bet'+cur.n]||'').replace(/\D/g,''),10);if(!Number.isFinite(v))return alert('Type a number first.');say({t:'bet',n:cur.n,v})});
+  on('#allin',()=>say({t:'bet',n:cur.n,v:Math.max(me.score,S.phase==='finalwager'?1000:1000*S.round)}));
+  on('#share',async el=>{try{if(navigator.share)await navigator.share({title:'Trivia Showdown',url:inviteURL()});else{await navigator.clipboard.writeText(inviteURL());el.textContent='Link copied'}}catch{}});
+  on('[data-kick]',el=>{const id=el.dataset.kick;if(id===ME)return;H.kicked.push(id);delete H.players[id];H.order=H.order.filter(x=>x!==id);publish()});
+  on('#begin',startGame);
+  on('#again',startGame);
+  on('#skip',()=>{if(H.phase==='ddwager'||H.phase==='finalwager')timeUp()});
+  on('#end',reveal);
+  on('#next',proceed);
+  on('[data-judge]',el=>{const p=H.players[el.dataset.judge];if(p&&H.phase==='reveal'){judge(p,!p.ok);publish()}});
+  on('#leave',leave);
 }
 
 /* resume after a refresh */
-(()=>{const h=store.get('sd-host',sessionStorage),s=store.get('sd-seat',sessionStorage),g=new URLSearchParams(location.search).get('g');
-  if(h&&!g)host(h);else if(s&&(!g||g.toUpperCase()===s.code))player(s.code,s.name);else home()})();
+(()=>{const h=store.get('sd2-host',sessionStorage),s=store.get('sd2-seat',sessionStorage),g=new URLSearchParams(location.search).get('g');
+  if(h&&!g)host(h);else if(s&&(!g||g.toUpperCase()===s.code))join(s.code,s.name);else home()})();
 </script>
 </body>
 </html>
